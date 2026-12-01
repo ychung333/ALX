@@ -9,12 +9,24 @@ OUTPUT_DIR = ROOT / "music_png"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-files = sorted(SOURCE_DIR.glob("*.mp3"))
+# MKVファイルのみを変換対象にする
+files = sorted(
+    f for f in SOURCE_DIR.iterdir()
+    if f.is_file() and f.suffix.lower() == ".mkv"
+)
+
 success = 0
 failed = 0
+skipped = 0
 
 for source in files:
     output = OUTPUT_DIR / f"{source.stem}.png"
+
+    # 変換済みのファイルはスキップ
+    if output.exists():
+        skipped += 1
+        print(f"[スキップ] {source.name}")
+        continue
 
     try:
         # 音源データを読み込む
@@ -53,6 +65,8 @@ for source in files:
 
     except Exception as error:
         failed += 1
+        if output.exists():
+            output.unlink()
         print(f"[失敗] {source.name}: {error}")
 
 print()
@@ -60,5 +74,6 @@ print("=" * 40)
 print(f"対象曲数: {len(files)}")
 print(f"変換成功: {success}")
 print(f"変換失敗: {failed}")
+print(f"スキップ: {skipped}")
 print(f"出力先: {OUTPUT_DIR}")
 print("=" * 40)
