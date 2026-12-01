@@ -9,27 +9,25 @@ OUTPUT_DIR = ROOT / "music_png"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# MKVファイルのみを変換対象にする
-files = sorted(
-    f for f in SOURCE_DIR.iterdir()
-    if f.is_file() and f.suffix.lower() == ".mkv"
-)
+# 今回変換する5曲のみ
+TRACKS = [
+    "ジャッジメントアイ",
+    "ゼノコード",
+    "ローズタイフーン",
+    "第五の日",
+    "鋼鉄の姉妹",
+]
 
 success = 0
 failed = 0
-skipped = 0
 
-for source in files:
-    output = OUTPUT_DIR / f"{source.stem}.png"
-
-    # 変換済みのファイルはスキップ
-    if output.exists():
-        skipped += 1
-        print(f"[スキップ] {source.name}")
-        continue
+for title in TRACKS:
+    source = SOURCE_DIR / f"{title}.mp3"
+    output = OUTPUT_DIR / f"{title}.png"
+    temp = OUTPUT_DIR / f"{title}.tmp.png"
 
     try:
-        # 音源データを読み込む
+        # MP3データを読み込む
         data = source.read_bytes()
 
         # 先頭4バイトに音源サイズを格納
@@ -44,20 +42,24 @@ for source in files:
         capacity = width * height * 3
         payload += bytes(capacity - len(payload))
 
-        # PNGを生成
+        # 一時PNGを生成
         image = Image.frombytes(
             "RGB", (width, height), payload
         )
-        image.save(output, format="PNG")
+        image.save(temp, format="PNG")
 
         # 復元データを検証
-        with Image.open(output) as image:
+        with Image.open(temp) as image:
             raw = image.convert("RGB").tobytes()
 
         audio_size = struct.unpack(">I", raw[:4])[0]
         restored = raw[4:4 + audio_size]
 
-        assert restored == data, "復元データ不一致"
+        if restored != data:
+            raise ValueError("復元データ不一致")
+
+        # 検証成功後に既存PNGを上書き
+        temp.replace(output)
 
         success += 1
         print(f"[成功] {source.name} → {output.name}")
@@ -65,15 +67,16 @@ for source in files:
 
     except Exception as error:
         failed += 1
-        if output.exists():
-            output.unlink()
-        print(f"[失敗] {source.name}: {error}")
+
+        if temp.exists():
+            temp.unlink()
+
+        print(f"[失敗] {title}: {error}")
 
 print()
 print("=" * 40)
-print(f"対象曲数: {len(files)}")
+print(f"対象曲数: {len(TRACKS)}")
 print(f"変換成功: {success}")
 print(f"変換失敗: {failed}")
-print(f"スキップ: {skipped}")
 print(f"出力先: {OUTPUT_DIR}")
 print("=" * 40)
