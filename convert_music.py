@@ -11,11 +11,8 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 今回変換する5曲のみ
 TRACKS = [
-    "ジャッジメントアイ",
-    "ゼノコード",
-    "ローズタイフーン",
-    "第五の日",
-    "鋼鉄の姉妹",
+    "オープニング",
+    "約束の日",
 ]
 
 success = 0
