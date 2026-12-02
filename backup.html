@@ -678,6 +678,9 @@ html, body {
 .task-card{background:#102637;border:1px solid #28475a;border-radius:8px;padding:10px;margin-bottom:9px;overflow-wrap:anywhere}.task-title{font-size:12px;font-weight:bold;color:#e5f4ff}.task-title::before{content:"○ ";color:#65e7ff}.task-description{font-size:11px;color:#a7c4d4;white-space:pre-wrap;margin:6px 0}.task-date{font-size:10px;color:#8fb7c9}.task-state{font-size:10px;color:#ffcf48;margin-top:4px}.task-empty,.task-note{font-size:11px;color:#8fb7c9;padding:5px 2px}.task-note:empty{display:none}
 /* ATLAS FLAGS */
 .atlas-flag{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border:1px solid #39849c;border-radius:5px;margin:8px 0;background:#071522}.atlas-flag[hidden]{display:none}.atlas-flag-name{color:#65e7ff;font-size:12px;font-weight:bold;padding:0 4px;overflow-wrap:anywhere}
+/* ENCYCLOPEDIA */
+.phone-icon-encyclopedia{background:linear-gradient(145deg,#50b6aa,#276d79 60%,#18394e)}
+.ency-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 8px;margin-bottom:7px;border:1px solid #28475a;border-radius:8px;background:#102637;color:#e5f4ff;font:inherit;cursor:pointer;overflow-wrap:anywhere}.ency-row strong{flex:1;min-width:0;font-size:12px}.ency-row small{color:#8fb7c9;font-size:10px}.ency-thumb{width:48px;height:48px;object-fit:contain;flex:none;border-radius:4px}.ency-image{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;margin:0 auto 12px;border-radius:6px}.ency-image[hidden],.ency-thumb[hidden]{display:none}.ency-detail{background:#102637;border:1px solid #28475a;border-radius:8px;padding:10px;overflow-wrap:anywhere}.ency-detail h3{color:#65e7ff;font-size:15px;margin:0 0 8px}.ency-detail p{font-size:12px;line-height:1.8;margin:0;white-space:pre-wrap}.ency-rank{margin-bottom:7px;border-left:3px solid var(--rank-color)}.ency-rank h3{color:var(--rank-color);font-size:12px}.ency-rank p{font-size:11px}
 </style>
 
 <div class="galactic-ui">
@@ -917,18 +920,15 @@ html, body {
       <div class="phone-view active" data-phone-view="home">
         <div class="phone-clock-area"><div class="phone-clock" id="phoneClock">--:--</div><div class="phone-date" id="phoneDate">不明</div></div>
         <div class="phone-app-grid">
-          <button class="phone-app" onclick="openPhoneApp('atlas')"><span class="phone-app-icon phone-icon-atlas"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24 M7 9h18 M7 23h18"/></svg></span><span class="phone-app-name">銀河地理</span></button>
-          <button class="phone-app" onclick="openPhoneApp('history')"><span class="phone-app-icon phone-icon-history"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16 7C12 3 6 3 3 5V25C7 23 12 23 16 27C20 23 25 23 29 25V5C26 3 20 3 16 7Z M16 7v20 M7 10l5 1 M7 15l5 1 M20 11l5-1 M20 16l5-1"/></svg></span><span class="phone-app-name">銀河史</span></button>
           <button class="phone-app" onclick="openPhoneApp('people')"><span class="phone-app-icon phone-icon-people"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="10" r="5"/><path d="M3 27v-4a9 9 0 0 1 18 0v4Z M22 6a5 5 0 0 1 0 10 M24 19a7 7 0 0 1 5 7"/></svg></span><span class="phone-app-name">人物図鑑</span></button>
           <button class="phone-app" onclick="openPhoneApp('bank')"><span class="phone-app-icon phone-icon-bank"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg></span><span class="phone-app-name">ソブリン銀行</span></button>
           <button class="phone-app" onclick="openPhoneApp('identity')"><span class="phone-app-icon phone-icon-identity"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="26" height="20" rx="3"/><circle cx="11" cy="13" r="3"/><path d="M6 22v-2a5 5 0 0 1 10 0v2 M19 12h6 M19 17h6 M19 22h4"/></svg></span><span class="phone-app-name">電子身分証</span></button>
           <button class="phone-app" onclick="openPhoneApp('music')"><span class="phone-app-icon phone-icon-music"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 23V7l14-3v16 M12 12l14-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="22" cy="21" rx="4" ry="3"/></svg></span><span class="phone-app-name">ミュージック</span></button>
           <button class="phone-app" onclick="openPhoneApp('schedule')"><span class="phone-app-icon phone-icon-schedule"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v6 M22 3v6 M4 13h24 M9 20l4 4 9-8"/></svg></span><span class="phone-app-name">スケジュール</span></button>
           <button class="phone-app" onclick="openPhoneApp('tasks')"><span class="phone-app-icon phone-icon-tasks"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="5" width="20" height="24" rx="3"/><rect x="11" y="3" width="10" height="5" rx="2"/><path d="M11 14h2 M17 14h5 M11 20h2 M17 20h5 M11 25h2 M17 25h5"/></svg></span><span class="phone-app-name">タスク</span></button>
+          <button class="phone-app" onclick="openPhoneApp('encyclopedia')"><span class="phone-app-icon phone-icon-encyclopedia"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="21" height="24" rx="2"/><path d="M10 4v24 M14 10h9 M14 15h9 M14 20h6"/></svg></span><span class="phone-app-name">百科大辞典</span></button>
         </div><div class="phone-home-space"></div><div class="phone-page-indicator"></div>
       </div>
-      <div class="phone-view phone-application" data-phone-view="atlas"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">銀河地理</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC ATLAS</div><div class="phone-app-intro-subtitle">宙域・惑星・都市・施設情報</div></div><div id="atlasContent"></div></div></div>
-      <div class="phone-view phone-application" data-phone-view="history"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">銀河史</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC HISTORY</div><div class="phone-app-intro-subtitle">銀河史アーカイブ</div></div><div class="history-timeline" id="historyContent"></div></div></div>
       <div class="phone-view phone-application" data-phone-view="people"><div class="phone-app-header"><button class="phone-back-button" onclick="peopleBack()">‹ 戻る</button><div class="phone-app-heading">人物図鑑</div></div><div class="phone-app-content" id="peopleScroll"><div class="phone-app-intro"><div class="phone-app-intro-title">CHARACTER DATABASE</div><div class="phone-app-intro-subtitle" id="peopleSubtitle">国家・勢力別人物情報</div></div><div id="peopleContent"></div></div></div>
       <div class="phone-view phone-application" data-phone-view="bank"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ソブリン銀行</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-account"><div class="bank-label">口座名義</div><div class="bank-owner" id="bankOwner">不明</div><div class="bank-label">個人普通預金残高</div><div class="bank-balance" id="bankBalance">—</div><div class="bank-unit">C</div><div class="bank-note" id="bankBalanceNote">データ取得待ち</div></div><div class="phone-app-intro"><div class="phone-app-intro-title">取引記録</div><div class="phone-app-intro-subtitle">直近10件・最新順</div></div><div class="bank-note" id="bankHistoryNote"></div><div id="bankHistory"><div class="bank-empty">データ取得待ち</div></div></div></div>
       <div class="phone-view phone-application" data-phone-view="identity"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">電子身分証</div></div><div class="phone-app-content"><div class="identity-card"><div class="identity-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3L28 8v9c0 6-7 10-12 13C11 27 4 23 4 17V8Z M10 16l4 4 8-9"/></svg>プルガトリウム大皇国<small>DIGITAL IDENTITY CARD</small></div><div class="identity-label">氏名 / NAME</div><div class="identity-value identity-name" id="identityName">不明</div><div class="identity-label">国籍 / NATIONALITY</div><div class="identity-value">プルガトリウム大皇国（GPE）</div><div class="identity-label">身分 / STATUS</div><div class="identity-value identity-rank">GPE皇帝</div><div class="identity-label">所属 / AFFILIATION</div><div class="identity-value">バレンタイン皇室</div><div class="identity-label">発行機関 / ISSUING AUTHORITY</div><div class="identity-value">GPE内務省</div><div class="identity-note" id="identityNote" data-ready="false">氏名データ取得待ち</div></div></div></div>
@@ -937,6 +937,7 @@ html, body {
       
       <div class="phone-view phone-application" data-phone-view="schedule"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">スケジュール</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-subtitle">DAILY SCHEDULE</div><div class="schedule-date" id="scheduleDate">不明</div><div class="schedule-count" id="scheduleCount">完了 0 / 0 件</div><div class="schedule-track"><div class="schedule-fill" id="scheduleFill"></div></div></div><div id="scheduleList"><div class="schedule-empty">データ取得待ち</div></div></div></div>
       <div class="phone-view phone-application" data-phone-view="tasks"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">タスク</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">進行中のタスク</div><div class="phone-app-intro-subtitle">ACTIVE TASKS / <span id="taskCount">—</span> 件</div></div><div class="task-note" id="taskNote" role="status"></div><div id="taskList"><div class="task-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="encyclopedia"><div class="phone-app-header"><button class="phone-back-button" onclick="encyBack()">‹ 戻る</button><div class="phone-app-heading">百科大辞典</div></div><div class="phone-app-content" id="encyScroll"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC ENCYCLOPEDIA</div><div class="phone-app-intro-subtitle" id="encySubtitle">銀河総合知識データベース</div></div><div id="encyContent"></div></div></div>
       <div class="phone-bottom"><button class="phone-home-button" aria-label="ホームに戻る" onclick="openPhoneApp('home')"><span class="phone-home-bar"></span></button></div>
     </div></div></div>
   </section>
@@ -1006,7 +1007,17 @@ document.getElementById('musicSeek').addEventListener('input',e=>{if(!musicBuffe
 document.getElementById('musicVolume').addEventListener('input',e=>{if(musicGain)musicGain.gain.value=Number(e.target.value)/100;});
 setInterval(()=>{if(musicPlaying)musicSync();},250);
 
+const encyGroups=[["私有の乗り物", [["メガロドン", "GPE皇帝専用超弩級戦艦。全長12km", "メガロドン"], ["モルフォ", "GPE皇帝専用ヘリ。AF製ハインドシリーズを基にGPEが独自開発した強襲・輸送兼用攻撃ヘリ。前後二座式バブルキャノピー、左右の短翼、格納式降着装置を備える。コックピットは前方下段に兵装操作員席、後方上段に操縦士席を配置。胴体中央には最大8名を収容可能な客室を備え、機体両方の側面に開閉式ドアがある。機体の色は漆黒。客室は高級革張りの座席が左右の壁沿いに配置", "モルフォ"], ["シュヴァルツヴォルフ", "ペルセポネ専用超弩級戦艦。全長11.5km", "シュヴァルツヴォルフ"], ["サラマンダー", "ブリュンヒルデ・オルドリッジ専用超弩級戦艦。全長11km", "サラマンダー"]]], ["技術", [["一般技術", "AI・ホログラム・ドローン・アンドロイド・パワードアーマー・宇宙船・サイボーグ・戦闘機・恒星間航行技術が一般化", null], ["フォトンセイバー", "高密度光子による高熱の刀身を形成する近接戦闘用兵器。焼灼・溶断・エネルギー弾の反射が可能。通常は柄のみの状態で携帯し、ボタン操作で刀身を展開・収納", "フォトンセイバー"], ["ブラスター", "全ての銃器・火砲の総称。エネルギー弾を発射し、殺傷・非殺傷モードを切り替えられる", "ブラスター"], ["エネルギーセル", "ブラスターの弾薬", "エネルギーセル"], ["弾頭兵器", "ミサイル・RPGなどの弾頭兵器は従来通りの構造を持つ", null], ["G.E.A.R.", "飛行能力を備えた大型人型機動戦略兵器", "GEAR"], ["S.A.D.", "戦闘に特化して開発されたアンドロイド", "SAD"]]], ["重要資源", [["オリハルコン", "圧倒的な硬度・耐熱性・耐腐食性を誇る希少金属。フォトンセイバーで唯一切れない物質", "オリハルコン"], ["エニグマ鉱石", "莫大なエネルギーを秘めた鉱石。燃料・工業資源・エネルギーセル等の素材", "エニグマ鉱石"], ["エニグマ結晶体", "自然精製された希少な高純度エニグマ鉱石。フォトンセイバーのコアの素材", "エニグマ結晶体"], ["生命結晶体", "ナノマシン素材。未加工で破損すると活性化し生命体を捕食", "生命結晶体"], ["ミスリル", "軽量・高伝導性の希少金属。電子機器・半導体の素材", "ミスリル"]]], ["戦闘力", [["戦略級", "戦略兵器に匹敵する怪物", null], ["英雄級", "国家を代表する英雄", null], ["エース・オブ・エース級（EoE級）", "最高峰の特殊部隊兵", null], ["エース級", "優秀な特殊部隊兵", null], ["精鋭級", "特殊部隊兵", null], ["エリート級", "優秀な熟練兵", null], ["上級", "熟練兵", null], ["標準級", "一般兵", null], ["非戦闘員", "民間人", null]]]];
+let encyGroup=-1,encyItem=-1;
+const encyImageBase='https://raw.githubusercontent.com/ychung333/ALX/main/images/encyclopedia/';
+function encyImage(parent,item,cls){if(!item[2])return;const img=document.createElement('img');img.className=cls;img.alt=item[0];img.loading='lazy';img.onerror=()=>{img.hidden=true;};img.src=encyImageBase+encodeURIComponent(item[2])+'.png';parent.appendChild(img);}
+function encyRow(root,title,note,action,item){const b=document.createElement('button');b.type='button';b.className='ency-row';if(item)encyImage(b,item,'ency-thumb');const t=document.createElement('strong');t.textContent=title;b.appendChild(t);const n=document.createElement('small');n.textContent=note+' ›';b.appendChild(n);b.onclick=action;root.appendChild(b);}
+function encyDetail(root,item,color){const d=document.createElement('div');d.className='ency-detail'+(color?' ency-rank':'');if(color)d.style.setProperty('--rank-color',color);encyImage(d,item,'ency-image');const h=document.createElement('h3');h.textContent=item[0];d.appendChild(h);const p=document.createElement('p');p.textContent=item[1];d.appendChild(p);root.appendChild(d);}
+function renderEncy(){const root=document.getElementById('encyContent');root.replaceChildren();const sub=document.getElementById('encySubtitle');if(encyGroup<0){sub.textContent='銀河総合知識データベース';encyGroups.forEach((g,i)=>encyRow(root,g[0],g[1].length+'項目',()=>{encyGroup=i;encyItem=-1;renderEncy();}));encyRow(root,'銀河史',galacticHistory.length+'件',()=>{encyGroup=encyGroups.length;encyItem=-1;renderEncy();});encyRow(root,'銀河地理','宙域・惑星・都市・施設',()=>{encyGroup=encyGroups.length+1;encyItem=-1;renderEncy();});}else if(encyGroup===encyGroups.length+1){sub.textContent='銀河地理 / GALACTIC ATLAS';initializeAtlas(root);}else if(encyGroup===encyGroups.length){sub.textContent='銀河史 / GALACTIC HISTORY';const timeline=document.createElement('div');timeline.className='history-timeline';root.appendChild(timeline);initializeHistory(timeline);}else{const g=encyGroups[encyGroup];sub.textContent=g[0];if(encyGroup===3){const colors=['#ff4359','#ffb84d','#ffe080','#b894ed','#65e7ff','#42f5a1','#9ec9ab','#b0c5d0','#8497a3'];g[1].forEach((item,i)=>encyDetail(root,item,colors[i]));}else if(encyItem<0){g[1].forEach((item,i)=>encyRow(root,item[0],'',()=>{encyItem=i;renderEncy();},item));}else{encyDetail(root,g[1][encyItem]);}}document.getElementById('encyScroll').scrollTop=0;}
+function encyBack(){if(encyItem>=0){encyItem=-1;renderEncy();}else if(encyGroup>=0){encyGroup=-1;renderEncy();}else openPhoneApp('home');}
+
 function openPhoneApp(name) {
+  if(name==='encyclopedia'){encyGroup=-1;encyItem=-1;renderEncy();}
   if(name==='music')renderMusicList();
   if(name==='people'){peopleGroup=-1;peoplePerson=-1;renderPeople();}
   document.querySelectorAll('.phone-view').forEach(view => {
@@ -2126,9 +2137,7 @@ function createAtlasNode(node) {
 
 }
 
-function initializeAtlas() {
-
-  const container = document.getElementById("atlasContent");
+function initializeAtlas(container) {
 
   container.textContent = "";
 
@@ -2355,10 +2364,7 @@ const galacticHistory = [
    HISTORY RENDERING
 ======================================== */
 
-function initializeHistory() {
-
-  const container =
-    document.getElementById("historyContent");
+function initializeHistory(container) {
 
   container.textContent = "";
 
@@ -2405,8 +2411,6 @@ function initializeGalacticSystem() {
 
   systemInitialized = true;
 
-  initializeAtlas();
-  initializeHistory();
   synchronizePhoneClock();
 
   if (!hasLiveVital) {
