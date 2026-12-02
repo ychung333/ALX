@@ -1,0 +1,2433 @@
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.galactic-ui {
+  --cyan: #65e7ff;
+  --muted: #6597ab;
+  --border: #245469;
+  --panel: rgba(8, 34, 48, .85);
+
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 15px;
+  color: #d8edf5;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  border: 1px solid #39849c;
+
+  background:
+    linear-gradient(rgba(65,180,210,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65,180,210,.035) 1px, transparent 1px),
+    radial-gradient(ellipse at top, #102b3d, #030c16 75%);
+
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+
+.galactic-ui::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    rgba(100,220,255,.025) 4px
+  );
+}
+
+.system-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0 15px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.system-logo {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 7px #65e7ff66);
+}
+
+.rotating-ring {
+  transform-origin: center;
+  animation: rotate-ring 18s linear infinite;
+}
+
+@keyframes rotate-ring {
+  to { transform: rotate(360deg); }
+}
+
+.system-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.system-title {
+  color: var(--cyan);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-shadow: 0 0 12px #65e7ff55;
+}
+
+.system-subtitle {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+}
+
+.system-online {
+  font-size: 9px;
+  color: #42f5a1;
+  white-space: nowrap;
+}
+
+.online-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #42f5a1;
+  box-shadow: 0 0 8px #42f5a1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+.navigation {
+  display: flex;
+  gap: 5px;
+  margin: 13px 0;
+  flex-shrink: 0;
+}
+
+.nav-button {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 3px;
+  background: rgba(9,29,42,.8);
+  color: #7199aa;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: .7px;
+  transition: .2s;
+}
+
+.nav-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: 0 auto 5px;
+}
+
+.nav-button.active {
+  color: var(--cyan);
+  background: rgba(29,107,133,.22);
+  border-color: var(--cyan);
+  box-shadow: inset 0 -2px 0 var(--cyan);
+}
+
+.nav-button:hover {
+  color: var(--cyan);
+  background: rgba(29,107,133,.22);
+}
+
+.panel {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel.active {
+  display: flex;
+  animation: panel-in .3s ease;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-area {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #286a82 transparent;
+  padding-right: 3px;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background: #286a82;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    110deg,
+    rgba(25,80,103,.25),
+    rgba(6,22,34,.8)
+  );
+}
+
+.profile-icon {
+  width: 50px;
+  height: 50px;
+  padding: 10px;
+  flex-shrink: 0;
+  color: var(--cyan);
+  border: 1px solid #39849c;
+  background: rgba(65,180,210,.07);
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-label {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+}
+
+.player-name {
+  font-size: 23px;
+  color: var(--cyan);
+  font-weight: bold;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 12px #65e7ff44;
+}
+
+.profile-subtitle {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.status-content {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vital-card {
+  --vital: #42f5a1;
+  padding: 13px;
+  background: rgba(5,21,30,.94);
+  border: 1px solid var(--vital);
+  box-shadow: inset 0 0 18px #00000055;
+  transition: border-color .4s;
+}
+
+.vital-card[data-state="safe"] {
+  --vital: #42f5a1;
+}
+
+.vital-card[data-state="injured"] {
+  --vital: #38bdf8;
+}
+
+.vital-card[data-state="caution"] {
+  --vital: #ffcf48;
+}
+
+.vital-card[data-state="critical"] {
+  --vital: #ff4359;
+}
+
+.vital-card[data-state="deceased"] {
+  --vital: #ffffff;
+}
+
+.vital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  color: var(--vital);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.1px;
+}
+
+.vital-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vital-indicator {
+  width: 7px;
+  height: 7px;
+  background: var(--vital);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--vital);
+}
+
+.vital-card[data-state="critical"] .vital-state {
+  animation: pulse .8s infinite;
+}
+
+.vital-numbers {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  color: var(--vital);
+  margin: 5px 0;
+}
+
+.hp-number {
+  font-size: 29px;
+  font-weight: bold;
+  font-family: monospace;
+  line-height: 1.3;
+  text-shadow: 0 0 10px var(--vital);
+}
+
+.hp-max {
+  font-size: 12px;
+  color: #7794a3;
+}
+
+.ecg-screen {
+  width: 100%;
+  height: 86px;
+  position: relative;
+  background: #020b10;
+  border: 1px solid #18333f;
+  overflow: hidden;
+}
+
+#ecgCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-track {
+  width: 100%;
+  height: 6px;
+  background: #152c37;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--vital);
+  box-shadow: 0 0 10px var(--vital);
+  transition: width .5s ease, background .3s;
+}
+
+.hp-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #597786;
+  font-size: 8px;
+  margin-top: 3px;
+  font-family: monospace;
+}
+
+.vital-notice {
+  color: #7895a5;
+  font-size: 9px;
+  margin-top: 5px;
+  letter-spacing: .5px;
+}
+
+.condition-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #7197a7;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid #1b3541;
+}
+
+.condition-value {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #dceef5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.status-card {
+  min-width: 0;
+  padding: 11px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 2px solid #39849c;
+}
+
+.status-label {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.status-value {
+  color: #e1f4fc;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.time-value {
+  font-size: 23px;
+  font-family: monospace;
+  color: var(--cyan);
+  line-height: 1.3;
+}
+
+.location-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.location-icon {
+  width: 27px;
+  height: 27px;
+  color: var(--cyan);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.location-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-header {
+  margin-bottom: 12px;
+  padding: 5px 0 11px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--cyan);
+}
+
+.section-subtitle {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.atlas-node {
+  margin: 6px 0;
+  min-width: 0;
+}
+
+.atlas-node > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: #a7ddec;
+  background: rgba(12,43,58,.8);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.atlas-node > summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-node > summary::before {
+  content: "▸";
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.atlas-node[open] > summary::before {
+  content: "▾";
+}
+
+.atlas-node[open] > summary {
+  border-color: #43869b;
+  color: var(--cyan);
+}
+
+.atlas-children {
+  padding-left: 11px;
+  margin-left: 5px;
+  border-left: 1px solid #285264;
+}
+
+.atlas-description {
+  padding: 8px 10px;
+  font-size: 11px;
+  color: #91afbd;
+  overflow-wrap: anywhere;
+}
+
+.atlas-leaf {
+  padding: 8px 10px;
+  margin: 5px 0;
+  background: rgba(8,26,39,.85);
+  border-left: 2px solid #2a647b;
+}
+
+.atlas-leaf-name {
+  color: #c5e5ef;
+  font-size: 12px;
+}
+
+.atlas-leaf-description {
+  color: #86a8b8;
+  font-size: 11px;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.history-timeline {
+  padding: 5px 0 5px 12px;
+  border-left: 1px solid #32677c;
+  margin-left: 5px;
+}
+
+.history-entry {
+  position: relative;
+  padding: 12px;
+  margin: 0 0 13px;
+  background: rgba(9,32,45,.85);
+  border: 1px solid var(--border);
+}
+
+.history-entry::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -17px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px #65e7ff88;
+}
+
+.history-year {
+  color: var(--cyan);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.history-title {
+  font-size: 14px;
+  color: #e2f4fb;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.history-description {
+  font-size: 12px;
+  color: #9cb9c8;
+  overflow-wrap: anywhere;
+}
+
+.system-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  color: #527c8e;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 350px) {
+  .galactic-ui {
+    padding: 9px;
+  }
+
+  .system-title {
+    font-size: 15px;
+  }
+
+  .system-online {
+    font-size: 7px;
+  }
+
+  .system-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-button {
+    font-size: 8px;
+  }
+
+  .player-name {
+    font-size: 19px;
+  }
+}
+
+/* SMARTPHONE */
+.phone-scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#286a82 transparent;display:flex;justify-content:center;align-items:flex-start;padding:4px 0 8px}
+.smartphone{width:270px;max-width:100%;aspect-ratio:9/19.5;flex-shrink:0;padding:5px;border:2px solid #657782;border-radius:35px;background:linear-gradient(135deg,#56616b,#111820 25%,#030609 70%,#56616b);box-shadow:0 8px 20px #0008}
+.phone-screen{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;color:white;background:radial-gradient(ellipse at 90% 80%,#23536c88,transparent 60%),linear-gradient(145deg,#142d49,#07121e 48%,#163849)}
+.phone-statusbar{position:relative;display:flex;align-items:center;justify-content:space-between;height:36px;flex-shrink:0;padding:8px 12px;font-size:10px;font-weight:bold}
+.phone-camera{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:60px;height:16px;border-radius:20px;background:#000}
+.phone-indicators{display:flex;align-items:center;gap:4px}.phone-indicators svg{width:13px;height:13px}
+.phone-view{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}.phone-view.active{display:flex;animation:phone-open .22s ease}
+@keyframes phone-open{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.phone-clock-area{text-align:center;padding:35px 8px 27px}.phone-clock{font-size:49px;font-weight:300;letter-spacing:-2px;line-height:1.2}.phone-date{font-size:10px;color:#d0e1ec;margin-top:7px;overflow-wrap:anywhere}
+.phone-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 5px;padding:8px 10px}.phone-app{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;color:white;cursor:pointer;font:inherit}.phone-app-icon{width:48px;max-width:100%;aspect-ratio:1;border-radius:13px;display:grid;place-items:center;box-shadow:0 4px 8px #0004,inset 0 1px 1px #fff4}.phone-app-icon svg{width:28px;height:28px}.phone-app:active .phone-app-icon{transform:scale(.88)}.phone-app-name{font-size:9px;white-space:nowrap}.phone-icon-atlas{background:linear-gradient(145deg,#36c6e5,#168eae 50%,#154866)}.phone-icon-history{background:linear-gradient(145deg,#b894ed,#8058bc 50%,#493377)}
+.phone-home-space{flex:1}.phone-page-indicator{align-self:center;width:5px;height:5px;border-radius:50%;background:white;margin-bottom:15px}.phone-application{background:#071522}.phone-app-header{display:flex;align-items:center;gap:7px;padding:10px 8px;border-bottom:1px solid #28475a;background:#102637;flex-shrink:0}.phone-back-button{border:0;background:transparent;color:#65d8ff;font:inherit;font-size:10px;cursor:pointer}.phone-app-heading{flex:1;text-align:center;font-size:13px;font-weight:bold;padding-right:30px}.phone-app-content{flex:1;min-height:0;overflow:auto;padding:9px;scrollbar-width:thin;scrollbar-color:#286a82 transparent}.phone-app-intro{border-bottom:1px solid #28475a;margin-bottom:10px;padding:4px 2px 10px}.phone-app-intro-title{color:#65e7ff;font-size:14px;font-weight:bold}.phone-app-intro-subtitle{color:#789bab;font-size:9px}
+.smartphone .atlas-node>summary{padding:7px 5px;font-size:11px;gap:4px}.smartphone .atlas-children{padding-left:4px;margin-left:2px}.smartphone .atlas-description,.smartphone .atlas-leaf-description{font-size:10px;padding:4px}.smartphone .atlas-leaf{padding:6px}.smartphone .atlas-leaf-name{font-size:11px;overflow-wrap:anywhere}.smartphone .history-timeline{padding-left:9px;margin-left:3px}.smartphone .history-entry{padding:9px;margin-bottom:10px}.smartphone .history-entry::before{left:-13px;width:6px;height:6px}.smartphone .history-year{font-size:10px}.smartphone .history-title{font-size:12px}.smartphone .history-description{font-size:11px;line-height:1.8}
+.phone-bottom{height:24px;flex-shrink:0;display:flex;justify-content:center;align-items:center}.phone-home-button{width:120px;height:22px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}.phone-home-bar{width:95px;height:4px;border-radius:10px;background:#fffc}
+
+
+
+
+
+.phone-icon-people{background:linear-gradient(145deg,#61cfa8,#268b76 55%,#164b50)}
+.people-entry{display:block;width:100%;text-align:left;border:1px solid #28475a;background:#102637;color:#e5f4ff;border-radius:8px;padding:11px 9px;margin:0 0 7px;font:inherit;cursor:pointer;overflow-wrap:anywhere}.people-entry strong{display:block;font-size:12px;color:#e5f4ff}.people-entry small{display:block;font-size:10px;color:#8fb7c9;margin-top:4px}.people-detail{border:1px solid #28475a;border-radius:9px;background:#102637;padding:12px;overflow-wrap:anywhere}.people-detail h3{font-size:15px;color:#65e7ff;margin:0 0 12px}.people-detail p{font-size:12px;margin:5px 0 12px}.people-label{font-size:10px;color:#8fb7c9;border-top:1px solid #28475a;padding-top:9px;margin-top:8px}
+
+/* SOVEREIGN BANK */
+.phone-icon-bank{background:linear-gradient(145deg,#d9bd78,#8a692e 55%,#463519)}
+.bank-brand{text-align:center;color:#e6cb8b;padding:10px 0;font-weight:bold;letter-spacing:1px}.bank-brand svg{display:block;margin:0 auto 5px;width:36px;height:36px}.bank-account{background:linear-gradient(145deg,#26303a,#111d29);border:1px solid #8b7548;border-radius:10px;padding:12px 9px;margin-bottom:12px}.bank-label{font-size:10px;color:#a6b4bf}.bank-owner{font-size:13px;overflow-wrap:anywhere;margin-bottom:10px}.bank-balance{font-size:18px;font-weight:bold;color:#e6cb8b;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.4}.bank-unit{text-align:right;color:#e6cb8b;font-size:11px}.bank-note{font-size:9px;color:#9baebc;margin-top:5px;overflow-wrap:anywhere}.bank-record{border-bottom:1px solid #28475a;padding:9px 2px;overflow-wrap:anywhere}.bank-record-date{font-size:10px;color:#8fb7c9}.bank-record-desc{font-size:12px}.bank-amount{text-align:right;font-size:13px;font-weight:bold;font-variant-numeric:tabular-nums}.bank-deposit{color:#42f5a1}.bank-withdrawal{color:#ff6375}.bank-empty{font-size:11px;color:#8fb7c9;padding:12px 2px}
+
+.phone-icon-identity{background:linear-gradient(145deg,#637eaa,#344c76 55%,#182c4c)}
+.identity-card{padding:13px 11px;border:1px solid #bba16b;border-radius:12px;background:radial-gradient(ellipse at top right,#394052,#131e30 65%);color:#edf2fa;overflow-wrap:anywhere}
+.identity-brand{text-align:center;color:#dfc68a;font-weight:bold;font-size:12px;line-height:1.6;padding-bottom:12px;border-bottom:1px solid #665b40}.identity-brand svg{display:block;width:42px;height:42px;margin:0 auto 7px}.identity-brand small{display:block;font-size:9px;letter-spacing:.7px}
+.identity-label{font-size:9px;color:#aab8cc;margin-top:12px;letter-spacing:.3px}.identity-value{font-size:12px;line-height:1.6}.identity-name{font-size:18px;font-weight:bold}.identity-rank{color:#dfc68a;font-weight:bold}.identity-note{margin-top:14px;padding-top:10px;border-top:1px solid #665b40;text-align:center;color:#aab8cc;font-size:10px}.identity-note[data-ready="true"]{color:#42f5a1}
+
+/* CHARACTER PORTRAITS */
+.people-entry.person-row{display:flex;align-items:center;gap:9px}.people-entry-text{flex:1;min-width:0}.people-thumb{width:48px;height:64px;object-fit:cover;object-position:center top;border-radius:5px;flex-shrink:0}.people-portrait{display:block;width:100%;max-width:200px;aspect-ratio:2/3;object-fit:contain;margin:0 auto 12px;border-radius:7px}.people-thumb[hidden],.people-portrait[hidden]{display:none}.people-secret{border:1px solid #a83c48;background:#26151e;border-radius:7px;padding:9px;margin-top:12px}.people-secret-title{color:#ff6375;font-size:11px;font-weight:bold}.people-secret p{margin:5px 0;color:#f3dce0}
+
+/* MUSIC */
+.smartphone{height:auto;aspect-ratio:9/19.5;min-height:0;overflow:hidden}.phone-screen{min-height:0}
+.phone-icon-music{background:linear-gradient(145deg,#fa7297,#a52b65 60%,#55244d)}
+.music-row{display:flex;align-items:center;gap:9px;width:100%;padding:8px 3px;border:0;border-bottom:1px solid #28475a;background:transparent;color:#edf5ff;text-align:left;font:inherit;cursor:pointer}.music-row[data-current="true"]{color:#65e7ff}.music-thumb,.music-cover{background:#102637;border:1px solid #28475a;border-radius:8px;aspect-ratio:1;overflow:hidden}.music-thumb{width:40px;flex:none}.music-row-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}.music-player{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:9px}.music-cover{width:100%;max-width:248px;max-height:248px;align-self:center;flex-shrink:0}.music-cover img,.music-thumb img{width:100%;height:100%;object-fit:cover}.music-title{text-align:center;font-size:15px;font-weight:bold;overflow-wrap:anywhere;line-height:1.4}.music-caption{text-align:center;font-size:10px;color:#8fb7c9}.music-range{width:100%;margin:0;accent-color:#65e7ff;cursor:pointer}.music-times,.music-controls,.music-volume{display:flex;align-items:center;justify-content:space-between;gap:8px}.music-times{font-size:10px;color:#b9dce8}.music-controls{justify-content:center;gap:20px}.music-control{border:0;background:transparent;color:#e5f4ff;font-size:20px;cursor:pointer;padding:5px 8px}.music-main{width:46px;height:46px;border-radius:50%;background:#65e7ff;color:#081522}.music-message{font-size:10px;color:#ffb4b4;text-align:center;min-height:12px}.music-volume span{font-size:10px;white-space:nowrap}
+#musicMessage{overflow-wrap:anywhere;word-break:break-all;}
+/* DAILY SCHEDULE */
+.phone-icon-schedule{background:linear-gradient(145deg,#ffb96b,#ce653e 60%,#71344a)}
+.schedule-date{color:#65e7ff;font-size:15px;font-weight:bold;overflow-wrap:anywhere}.schedule-count{color:#8fb7c9;font-size:10px;margin:5px 0}.schedule-track{height:4px;background:#28475a;border-radius:4px;overflow:hidden}.schedule-fill{height:100%;width:0;background:#65e7ff;transition:width .2s}.schedule-row{display:flex;align-items:flex-start;gap:8px;padding:12px 2px;border-bottom:1px solid #28475a}.schedule-time{color:#65e7ff;font-size:12px;font-variant-numeric:tabular-nums;flex:none}.schedule-title{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}.schedule-mark{color:#789bab;flex:none}.schedule-row[data-done="true"] .schedule-title,.schedule-row[data-done="true"] .schedule-time{text-decoration:line-through;color:#789bab}.schedule-row[data-done="true"] .schedule-mark{color:#42f5a1}.schedule-empty{color:#8fb7c9;font-size:11px;padding:12px 2px}
+/* ACTIVE TASKS */
+.phone-icon-tasks{background:linear-gradient(145deg,#65b9c9,#397e8c 60%,#214757)}
+.task-card{background:#102637;border:1px solid #28475a;border-radius:8px;padding:10px;margin-bottom:9px;overflow-wrap:anywhere}.task-title{font-size:12px;font-weight:bold;color:#e5f4ff}.task-title::before{content:"○ ";color:#65e7ff}.task-description{font-size:11px;color:#a7c4d4;white-space:pre-wrap;margin:6px 0}.task-date{font-size:10px;color:#8fb7c9}.task-state{font-size:10px;color:#ffcf48;margin-top:4px}.task-empty,.task-note{font-size:11px;color:#8fb7c9;padding:5px 2px}.task-note:empty{display:none}
+/* ATLAS FLAGS */
+.atlas-flag{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border:1px solid #39849c;border-radius:5px;margin:8px 0;background:#071522}.atlas-flag[hidden]{display:none}.atlas-flag-name{color:#65e7ff;font-size:12px;font-weight:bold;padding:0 4px;overflow-wrap:anywhere}
+</style>
+
+<div class="galactic-ui">
+
+  <header class="system-header">
+
+    <svg class="system-logo" viewBox="0 0 48 48"
+      fill="none" stroke="currentColor">
+
+      <g class="rotating-ring">
+        <circle cx="24" cy="24" r="21"
+          stroke-dasharray="23 7" />
+        <circle cx="24" cy="24" r="17"
+          stroke-dasharray="3 5" opacity=".6" />
+      </g>
+
+      <circle cx="24" cy="24" r="12" />
+      <ellipse cx="24" cy="24" rx="6" ry="12" />
+      <path d="M12 24H36 M15 18H33 M15 30H33" />
+      <circle cx="24" cy="24" r="2" fill="currentColor" />
+
+    </svg>
+
+    <div class="system-heading">
+      <div class="system-title">GALACTIC SYSTEM</div>
+      <div class="system-subtitle">
+        HOLOGRAPHIC INFORMATION TERMINAL
+      </div>
+    </div>
+
+    <div class="system-online">
+      <span class="online-dot"></span>ONLINE
+    </div>
+
+  </header>
+
+  <nav class="navigation">
+
+    <button class="nav-button active"
+      data-panel="status"
+      onclick="switchPanel('status')">
+
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M4 22v-3a8 8 0 0116 0v3"/>
+      </svg>
+
+      PLAYER STATUS
+
+    </button>
+
+    <button class="nav-button" data-panel="phone" onclick="switchPanel('phone')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4 M10 19h4"/></svg>
+      SMARTPHONE
+    </button>
+
+  </nav>
+
+  <!-- PLAYER STATUS -->
+
+  <section class="panel active" id="panel-status">
+
+    <div class="scroll-area">
+
+      <div class="profile">
+
+        <svg class="profile-icon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M4 22v-3a8 8 0 0116 0v3"/>
+          <path d="M1 5V1h4 M19 1h4v4 M1 19v4h4 M19 23h4v-4"/>
+        </svg>
+
+        <div class="profile-info">
+
+          <div class="profile-label">
+            PERSONAL IDENTIFICATION
+          </div>
+
+          <div class="player-name" id="player_name">
+            UNKNOWN
+          </div>
+
+          <div class="profile-subtitle">
+            BIOMETRIC MONITORING SYSTEM
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="status-content">
+
+        <!-- VITAL STATUS -->
+
+        <div class="vital-card" id="vitalCard"
+          data-state="safe">
+
+          <div class="vital-header">
+
+            <span>VITAL STATUS</span>
+
+            <span class="vital-state">
+              <span class="vital-indicator"></span>
+              <span id="vitalLabel">SAFE</span>
+            </span>
+
+          </div>
+
+          <div class="vital-numbers">
+
+            <span class="hp-number" id="hpNumber">100</span>
+            <span class="hp-max">/ 100</span>
+
+          </div>
+
+          <div class="ecg-screen">
+            <canvas id="ecgCanvas"></canvas>
+          </div>
+
+          <div class="hp-track">
+            <div class="hp-fill" id="hpFill"></div>
+          </div>
+
+          <div class="hp-scale">
+            <span>0</span>
+            <span>30</span>
+            <span>50</span>
+            <span>70</span>
+            <span>100</span>
+          </div>
+
+          <div class="vital-notice" id="vitalNotice">
+            AWAITING LIVE DATA / 仮表示
+          </div>
+
+          <div class="condition-label">
+            PHYSICAL CONDITION / 身体状態
+          </div>
+
+          <div class="condition-value" id="condition">
+            不明
+          </div>
+
+        </div>
+
+        <!-- DATE AND TIME -->
+
+        <div class="status-grid">
+
+          <div class="status-card">
+            <div class="status-label">
+              GALACTIC DATE / 日付
+            </div>
+            <div class="status-value" id="date">不明</div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-label">
+              LOCAL TIME / 時刻
+            </div>
+            <div class="status-value time-value" id="time">
+              --:--
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LOCATION -->
+
+        <div class="status-card location-card">
+
+          <svg class="location-icon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9"/>
+            <path d="M3 12h18 M5 7h14 M5 17h14"/>
+          </svg>
+
+          <div class="location-info">
+
+            <div class="status-label">
+              CURRENT LOCATION / 現在地
+            </div>
+
+            <div class="status-value" id="location">不明</div>
+
+          </div>
+
+        </div>
+
+        <!-- WEATHER -->
+
+        <div class="status-card">
+          <div class="status-label">
+            WEATHER / 天候
+          </div>
+          <div class="status-value" id="weather">不明</div>
+        </div>
+
+        <!-- OBJECTIVE -->
+
+        <div class="status-card">
+          <div class="status-label">
+            CURRENT OBJECTIVE / 現在の目標
+          </div>
+          <div class="status-value" id="objective">
+            自由行動
+          </div>
+        </div>
+
+        <!-- INVENTORY -->
+
+        <div class="status-card">
+          <div class="status-label">
+            INVENTORY / 所持品・装備
+          </div>
+          <div class="status-value" id="inventory">
+            なし
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SMARTPHONE -->
+  <section class="panel" id="panel-phone">
+    <div class="phone-scroll"><div class="smartphone"><div class="phone-screen">
+      <div class="phone-statusbar"><span id="phoneSmallClock">--:--</span><div class="phone-camera"></div><div class="phone-indicators">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 16h3v6H2z M7 12h3v10H7z M12 7h3v15h-3z M17 2h3v20h-3z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8a16 16 0 0120 0 M5 12a11 11 0 0114 0 M9 16a5 5 0 016 0"/><circle cx="12" cy="20" r="1"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="6" width="19" height="12" rx="2"/><path d="M22 10v4"/><rect x="3" y="8" width="15" height="8" fill="currentColor"/></svg></div></div>
+      <div class="phone-view active" data-phone-view="home">
+        <div class="phone-clock-area"><div class="phone-clock" id="phoneClock">--:--</div><div class="phone-date" id="phoneDate">不明</div></div>
+        <div class="phone-app-grid">
+          <button class="phone-app" onclick="openPhoneApp('atlas')"><span class="phone-app-icon phone-icon-atlas"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24 M7 9h18 M7 23h18"/></svg></span><span class="phone-app-name">銀河地理</span></button>
+          <button class="phone-app" onclick="openPhoneApp('history')"><span class="phone-app-icon phone-icon-history"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16 7C12 3 6 3 3 5V25C7 23 12 23 16 27C20 23 25 23 29 25V5C26 3 20 3 16 7Z M16 7v20 M7 10l5 1 M7 15l5 1 M20 11l5-1 M20 16l5-1"/></svg></span><span class="phone-app-name">銀河史</span></button>
+          <button class="phone-app" onclick="openPhoneApp('people')"><span class="phone-app-icon phone-icon-people"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="10" r="5"/><path d="M3 27v-4a9 9 0 0 1 18 0v4Z M22 6a5 5 0 0 1 0 10 M24 19a7 7 0 0 1 5 7"/></svg></span><span class="phone-app-name">人物図鑑</span></button>
+          <button class="phone-app" onclick="openPhoneApp('bank')"><span class="phone-app-icon phone-icon-bank"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg></span><span class="phone-app-name">ソブリン銀行</span></button>
+          <button class="phone-app" onclick="openPhoneApp('identity')"><span class="phone-app-icon phone-icon-identity"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="26" height="20" rx="3"/><circle cx="11" cy="13" r="3"/><path d="M6 22v-2a5 5 0 0 1 10 0v2 M19 12h6 M19 17h6 M19 22h4"/></svg></span><span class="phone-app-name">電子身分証</span></button>
+          <button class="phone-app" onclick="openPhoneApp('music')"><span class="phone-app-icon phone-icon-music"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 23V7l14-3v16 M12 12l14-3"/><ellipse cx="8" cy="24" rx="4" ry="3"/><ellipse cx="22" cy="21" rx="4" ry="3"/></svg></span><span class="phone-app-name">ミュージック</span></button>
+          <button class="phone-app" onclick="openPhoneApp('schedule')"><span class="phone-app-icon phone-icon-schedule"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v6 M22 3v6 M4 13h24 M9 20l4 4 9-8"/></svg></span><span class="phone-app-name">スケジュール</span></button>
+          <button class="phone-app" onclick="openPhoneApp('tasks')"><span class="phone-app-icon phone-icon-tasks"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="5" width="20" height="24" rx="3"/><rect x="11" y="3" width="10" height="5" rx="2"/><path d="M11 14h2 M17 14h5 M11 20h2 M17 20h5 M11 25h2 M17 25h5"/></svg></span><span class="phone-app-name">タスク</span></button>
+        </div><div class="phone-home-space"></div><div class="phone-page-indicator"></div>
+      </div>
+      <div class="phone-view phone-application" data-phone-view="atlas"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">銀河地理</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC ATLAS</div><div class="phone-app-intro-subtitle">宙域・惑星・都市・施設情報</div></div><div id="atlasContent"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="history"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">銀河史</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC HISTORY</div><div class="phone-app-intro-subtitle">銀河史アーカイブ</div></div><div class="history-timeline" id="historyContent"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="people"><div class="phone-app-header"><button class="phone-back-button" onclick="peopleBack()">‹ 戻る</button><div class="phone-app-heading">人物図鑑</div></div><div class="phone-app-content" id="peopleScroll"><div class="phone-app-intro"><div class="phone-app-intro-title">CHARACTER DATABASE</div><div class="phone-app-intro-subtitle" id="peopleSubtitle">国家・勢力別人物情報</div></div><div id="peopleContent"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="bank"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ソブリン銀行</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-account"><div class="bank-label">口座名義</div><div class="bank-owner" id="bankOwner">不明</div><div class="bank-label">個人普通預金残高</div><div class="bank-balance" id="bankBalance">—</div><div class="bank-unit">C</div><div class="bank-note" id="bankBalanceNote">データ取得待ち</div></div><div class="phone-app-intro"><div class="phone-app-intro-title">取引記録</div><div class="phone-app-intro-subtitle">直近10件・最新順</div></div><div class="bank-note" id="bankHistoryNote"></div><div id="bankHistory"><div class="bank-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="identity"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">電子身分証</div></div><div class="phone-app-content"><div class="identity-card"><div class="identity-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3L28 8v9c0 6-7 10-12 13C11 27 4 23 4 17V8Z M10 16l4 4 8-9"/></svg>プルガトリウム大皇国<small>DIGITAL IDENTITY CARD</small></div><div class="identity-label">氏名 / NAME</div><div class="identity-value identity-name" id="identityName">不明</div><div class="identity-label">国籍 / NATIONALITY</div><div class="identity-value">プルガトリウム大皇国（GPE）</div><div class="identity-label">身分 / STATUS</div><div class="identity-value identity-rank">GPE皇帝</div><div class="identity-label">所属 / AFFILIATION</div><div class="identity-value">バレンタイン皇室</div><div class="identity-label">発行機関 / ISSUING AUTHORITY</div><div class="identity-value">GPE内務省</div><div class="identity-note" id="identityNote" data-ready="false">氏名データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="music"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ミュージック</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">楽曲一覧</div><div class="phone-app-intro-subtitle">ORIGINAL SOUNDTRACK / 20曲</div></div><div id="musicList"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="music-player"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('music')">‹ 戻る</button><div class="phone-app-heading">ミュージック</div></div><div class="music-player"><div class="music-cover" id="musicCover"></div><div class="music-title" id="musicTitle"></div><div class="music-caption">Original Soundtrack · 1曲リピート</div><input class="music-range" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置" disabled><div class="music-times"><span id="musicElapsed">0:00</span><span id="musicDuration">--:--</span></div><div class="music-controls"><button class="music-control" onclick="musicStep(-1)" aria-label="前の曲">|◀</button><button class="music-control music-main" id="musicToggle" onclick="musicTogglePlay()" aria-label="再生">▶</button><button class="music-control" onclick="musicStep(1)" aria-label="次の曲">▶|</button></div><div class="music-volume"><span>音量</span><input class="music-range" id="musicVolume" type="range" min="0" max="100" value="70" aria-label="音量"></div><div class="music-message" id="musicMessage" role="status"></div></div></div>
+      
+      <div class="phone-view phone-application" data-phone-view="schedule"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">スケジュール</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-subtitle">DAILY SCHEDULE</div><div class="schedule-date" id="scheduleDate">不明</div><div class="schedule-count" id="scheduleCount">完了 0 / 0 件</div><div class="schedule-track"><div class="schedule-fill" id="scheduleFill"></div></div></div><div id="scheduleList"><div class="schedule-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="tasks"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">タスク</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">進行中のタスク</div><div class="phone-app-intro-subtitle">ACTIVE TASKS / <span id="taskCount">—</span> 件</div></div><div class="task-note" id="taskNote" role="status"></div><div id="taskList"><div class="task-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-bottom"><button class="phone-home-button" aria-label="ホームに戻る" onclick="openPhoneApp('home')"><span class="phone-home-bar"></span></button></div>
+    </div></div></div>
+  </section>
+
+  <footer class="system-footer">
+    <span>ALEA IACTA EST</span>
+    <span>GALACTIC DATABASE</span>
+  </footer>
+
+</div>
+
+<script>
+
+/* ========================================
+   PANEL NAVIGATION
+======================================== */
+
+
+const peopleGroups=[["プルガトリウム大皇国（GPE）", [["@", "GPE皇帝", [["スカーレット・バレンタイン", "妻・正室"], ["アレクシア・バレンタイン", "妻・側室"], ["ミネルヴァ・バレンタイン", "姉"]]], ["スカーレット・バレンタイン", "GPE皇后", [["@", "夫"], ["ミネルヴァ・バレンタイン", "義姉"], ["アレクシア・バレンタイン", "義妹"]]], ["ミネルヴァ・バレンタイン", "GPE皇女", [["@", "弟"], ["スカーレット・バレンタイン", "義妹"], ["アレクシア・バレンタイン", "義妹"]]], ["アレクシア・バレンタイン", "GPE皇妃", [["@", "夫"], ["スカーレット・バレンタイン", "義姉"], ["ミネルヴァ・バレンタイン", "義姉"]]], ["ローラ・ミュラー", "GPE首相", [["サラ・ミュラー", "妹"]]], ["カサンドラ・ロックフェラー", "GPE副首相", [["エリック・ロックフェラー", "父"]]], ["シャーロット・モロゾワ", "GPE首相補佐官", []], ["カトリーナ・ミドガルド", "GPE国防大臣", []], ["アネット・モロー", "GPE保健大臣", [["アンナ・モロー", "妹"]]], ["アンナ・モロー", "GPE科学技術大臣", [["アネット・モロー", "姉"]]], ["ノエル", "GPE財務大臣", []], ["イザベラ・ブラック", "GPE外務大臣", []], ["エリザベス・キングストン", "GPE法務大臣", []], ["アイシャ・アル＝ラシード", "GPE内務大臣", []], ["オリビア・ハドソン", "IO団長", []], ["ヴェロニカ・ウォールクロフト", "IO第一大隊隊長", []], ["黒崎蘭", "IO第五大隊隊長", []], ["ガイア", "宮内庁長官", []], ["グレイス", "ケルベロス構成員", []], ["サラ・ミュラー", "ケルベロス構成員", [["ローラ・ミュラー", "姉"]]], ["ルクレツィア・シルバー", "ケルベロス構成員", []], ["フェンリル", "ケルベロス構成員", []], ["レイ・リヒター", "ベリアル艦隊提督", []], ["ダニエル・プライス", "ベリアル艦隊宇宙海兵隊隊長", []], ["ナタリア・ルキナ", "FOX長官", []], ["ペレ・ガルシア", "FOX・スネーク部隊隊長", []], ["ハンス・マクドネル", "NP長官", [["アイリーン・マクドネル", "娘"]]], ["アイリーン・マクドネル", "NPカナン警視庁刑事部部長", [["ハンス・マクドネル", "父"]]], ["エヴァ・ワン", "NPカナン警視庁刑事部刑事", []], ["カレン・ハミルトン", "CAT隊長", []], ["ミラ・エヴァンズ", "CAT副隊長", []], ["ジェシカ・スミス", "CAT隊員", []], ["アルバート・シェパード", "メガロドン艦長", []], ["エリック・ロックフェラー", "ソブリン銀行頭取", [["カサンドラ・ロックフェラー", "娘"]]], ["アレン・ジャクソン", "モルフォ兵装操作員", []], ["ミハイル・バーンズ", "モルフォ操縦士", []], ["シエラ・ホームズ", "銀河探偵", []], ["ジョン", "@のペット（ジャーマン・シェパード）", []]]], ["ネメシス帝国（NE）", [["ペルセポネ・フォン・エーデルライヒ", "NE皇帝", [["カール・フォン・エーデルライヒ", "叔父"]]], ["カール・フォン・エーデルライヒ", "NE宰相", [["ペルセポネ・フォン・エーデルライヒ", "姪"]]], ["リナ・ヴァイス", "黒狼艦隊提督", []], ["モニカ・メイソン", "黒狼艦隊宇宙海兵隊隊長", []], ["ルドルフ・フォン・ローゼンベルグ", "ヴァレンベルク銀行頭取", []], ["ハンナ・フォン・ヴァルハイム", "EG団長", []]]], ["アルカディア連邦（AF）", [["イワン・カマロフ", "AF総書記・AF最高指導者", []], ["セルゲイ・ソコロフ", "GCK議長", []], ["エレナ・イワノワ", "ユニコーン艦隊提督", [["イリーナ・イワノワ", "妹"]]], ["イリーナ・イワノワ", "ユニコーン艦隊宇宙海兵隊隊長", [["エレナ・イワノワ", "姉"]]]]], ["レガリア連合王国（UKR）", [["ブリュンヒルデ・オルドリッジ", "UKR国王", [["エドワード・オルドリッジ", "叔父"]]], ["エドワード・オルドリッジ", "UKR宰相", [["ブリュンヒルデ・オルドリッジ", "姪"]]], ["アフロディーテ・ペンデルトン", "ローズ艦隊提督", [["フリッツ・ペンデルトン", "兄"]]], ["フリッツ・ペンデルトン", "ローズ艦隊宇宙海兵隊隊長", [["アフロディーテ・ペンデルトン", "妹"]]], ["レオナルド・ロスチャイルド", "フィオリーノ銀行頭取", []], ["アテナ・ウォーリック", "RO団長", []]]], ["銀河連合国（GUN）", [["オズワルド・リンカーン", "GUN総裁", []], ["テミス", "GUN事務局長", []], ["レイナ・アンダーソン", "センチネル艦隊提督", []], ["リリス・スペンサー", "センチネル艦隊宇宙海兵隊隊長", []]]], ["レイヴン（RFT）", [["ゼノ", "アイアンのギルドマスター", []], ["レベッカ", "傭兵", []], ["アリス", "傭兵", []], ["アリシア", "フリーの情報屋", [["リーゼ", "娘"]]], ["リーゼ", "アリシアの娘", [["アリシア", "母"]]], ["橘玲花", "フリーの暗殺者", []]]], ["プロメテウス（PRM）", [["ヘカテ", "上級使徒", []], ["ニクス", "上級使徒", []], ["モイラ", "上級使徒", []]]], ["銀河通信（GP）", [["クレア・ミッチェル", "調査報道部記者", []], ["ミナ・スウィフト", "調査報道部記者", []]]]];
+let peopleGroup=-1,peoplePerson=-1;
+function peopleName(value){const name=document.getElementById('player_name').textContent.trim();return value.replace(/@/g,()=>!name||name==='UNKNOWN'||name==='不明'||name.includes('{{')?'プレイヤー':name);}
+const characterImageBase='https://raw.githubusercontent.com/ychung333/ALX/main/images/characters/';
+function getCharacterImage(name){
+ if(name==='@')return null;
+ const first=({'黒崎蘭':'蘭','橘玲花':'玲花'})[name]||name.split('・')[0];
+ return characterImageBase+encodeURIComponent(first)+'.png';
+}
+function appendCharacterImage(parent,name,cls){
+ const url=getCharacterImage(name);if(!url)return;
+ const img=document.createElement('img');img.className=cls;img.alt=peopleName(name);img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true;});img.src=url;parent.appendChild(img);
+}
+function renderPeople(resetScroll=true){
+ const root=document.getElementById('peopleContent');root.replaceChildren();
+ const subtitle=document.getElementById('peopleSubtitle');
+ subtitle.textContent=peopleGroup<0?'国家・勢力別人物情報':peopleGroups[peopleGroup][0];
+ function add(parent,tag,value,cls){const e=document.createElement(tag);e.textContent=peopleName(value);if(cls)e.className=cls;parent.appendChild(e);return e;}
+ function entry(name,role,action,isPerson=false){const b=document.createElement('button');b.type='button';b.className='people-entry'+(isPerson?' person-row':'');if(isPerson)appendCharacterImage(b,name,'people-thumb');const text=document.createElement('div');text.className='people-entry-text';b.appendChild(text);add(text,'strong',name);add(text,'small',role);b.addEventListener('click',action);root.appendChild(b);}
+ if(peopleGroup<0){peopleGroups.forEach((group,i)=>entry(group[0],'登録 '+group[1].length+' 件',()=>{peopleGroup=i;peoplePerson=-1;renderPeople();}));}
+ else if(peoplePerson<0){peopleGroups[peopleGroup][1].forEach((person,i)=>entry(person[0],person[1],()=>{peoplePerson=i;renderPeople();},true));}
+ else{const person=peopleGroups[peopleGroup][1][peoplePerson];const detail=document.createElement('div');detail.className='people-detail';root.appendChild(detail);appendCharacterImage(detail,person[0],'people-portrait');add(detail,'h3',person[0]);add(detail,'div','役職・身分','people-label');add(detail,'p',person[1]);if(person[2].length){add(detail,'div','家族関係','people-label');person[2].forEach(([name,relation])=>add(detail,'p',name+'（'+relation+'）'));}if(person[0]==='@'){add(detail,'div','ペット','people-label');add(detail,'p','ジョン（ジャーマン・シェパード）');}if(person[0]==='シエラ・ホームズ'){const secret=document.createElement('div');secret.className='people-secret';detail.appendChild(secret);add(secret,'div','TOP SECRET / 最高機密','people-secret-title');add(secret,'p','実際の所属・役職：FOX工作員');add(secret,'p','機密情報共有者：GPE皇帝・FOX長官のみ');}}
+ if(resetScroll)document.getElementById('peopleScroll').scrollTop=0;
+}
+function peopleBack(){if(peoplePerson>=0){peoplePerson=-1;renderPeople();}else if(peopleGroup>=0){peopleGroup=-1;renderPeople();}else openPhoneApp('home');}
+
+
+const musicTracks = ["アルカディア連邦のマーチ", "ネメシス帝国のマーチ", "プルガトリウム大皇国のマーチ", "レイヴン", "レガリア連合王国のマーチ", "冒険", "日常", "銀河連合国のマーチ", "ヴァルハラのワルツ", "ゼロエモーショナル", "偽りの神", "紅蓮の覇王", "黒狼の咆哮", "ジャッジメントアイ", "ゼノコード", "ローズタイフーン", "第五の日", "鋼鉄の姉妹", "オープニング", "約束の日"];
+const musicBase='https://raw.githubusercontent.com/ychung333/ALX/main/music_png/';
+const musicArtworkBase='https://raw.githubusercontent.com/ychung333/ALX/main/images/music/';
+const musicArtworkEnabled=true;
+let musicIndex=-1, musicRequest=0, musicCtx=null, musicGain=null, musicNode=null, musicBuffer=null, musicOffset=0, musicStarted=0, musicPlaying=false, musicLoading=false;
+function musicArtwork(parent,title){parent.replaceChildren();if(!musicArtworkEnabled)return;const img=document.createElement('img');img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=musicArtworkBase+encodeURIComponent(title)+'.png';parent.appendChild(img);}
+function renderMusicList(){const root=document.getElementById('musicList');root.replaceChildren();musicTracks.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='music-row';b.dataset.current=String(i===musicIndex);const cover=document.createElement('div');cover.className='music-thumb';musicArtwork(cover,title);const label=document.createElement('span');label.className='music-row-name';label.textContent=title;const icon=document.createElement('span');icon.textContent=i===musicIndex&&musicPlaying?'♫':'▷';b.append(cover,label,icon);b.onclick=()=>musicSelect(i);root.appendChild(b);});}
+
+function musicFormat(t){if(!Number.isFinite(t))return '--:--';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');}
+function musicPosition(){return musicBuffer ? (musicOffset+(musicPlaying?musicCtx.currentTime-musicStarted:0))%musicBuffer.duration : 0;}
+function musicSync(){const d=musicBuffer?.duration||0,t=musicPosition(),seek=document.getElementById('musicSeek');seek.disabled=!d;seek.value=d?Math.round(t/d*1000):0;document.getElementById('musicElapsed').textContent=musicFormat(t);document.getElementById('musicDuration').textContent=musicFormat(d||NaN);const toggle=document.getElementById('musicToggle');toggle.textContent=musicPlaying||musicLoading?'Ⅱ':'▶';toggle.setAttribute('aria-label',musicPlaying||musicLoading?'一時停止':'再生');}
+function musicRefresh(){musicSync();if(document.querySelector('[data-phone-view="music"].active'))renderMusicList();}
+function musicMessage(t){document.getElementById('musicMessage').textContent=t;}
+function musicStop(){musicOffset=musicPosition();musicPlaying=false;if(musicNode){try{musicNode.stop();}catch(e){}musicNode.disconnect();musicNode=null;}}
+function musicStart(){musicNode=musicCtx.createBufferSource();musicNode.buffer=musicBuffer;musicNode.loop=true;musicNode.connect(musicGain);musicStarted=musicCtx.currentTime;musicNode.start(0,musicOffset%musicBuffer.duration);musicPlaying=true;}
+function musicLoad(title){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onerror=()=>reject(new Error('音源画像を読み込めません'));img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;const rgb=new Uint8Array(rgba.length/4*3);for(let i=0,j=0;i<rgba.length;i+=4){rgb[j++]=rgba[i];rgb[j++]=rgba[i+1];rgb[j++]=rgba[i+2];}const size=new DataView(rgb.buffer).getUint32(0);if(!size||size>rgb.length-4)throw new Error('音源データが不正です');resolve(rgb.slice(4,4+size).buffer);}catch(e){reject(e);}};img.src=musicBase+encodeURIComponent(title)+'.png';});}
+async function musicPlay(){if(musicIndex<0||musicPlaying||musicLoading)return;const request=++musicRequest;musicLoading=true;musicMessage('読み込み中…');musicRefresh();try{if(!musicCtx){musicCtx=new (window.AudioContext||window.webkitAudioContext)();musicGain=musicCtx.createGain();musicGain.gain.value=Number(document.getElementById('musicVolume').value)/100;musicGain.connect(musicCtx.destination);}await musicCtx.resume();if(request!==musicRequest)return;if(!musicBuffer){const bytes=await musicLoad(musicTracks[musicIndex]);if(request!==musicRequest)return;const buffer=await musicCtx.decodeAudioData(bytes);if(request!==musicRequest)return;musicBuffer=buffer;}musicStart();musicMessage('');}catch(e){if(request===musicRequest)musicMessage('再生失敗: '+e.message);}finally{if(request===musicRequest){musicLoading=false;musicRefresh();}}}
+function musicSelect(i){if(i<0||i>=musicTracks.length)return;if(i!==musicIndex){++musicRequest;musicLoading=false;musicStop();musicBuffer=null;musicOffset=0;musicIndex=i;document.getElementById('musicTitle').textContent=musicTracks[i];musicArtwork(document.getElementById('musicCover'),musicTracks[i]);}openPhoneApp('music-player');musicSync();musicPlay();}
+function musicStep(delta){musicSelect((musicIndex+delta+musicTracks.length)%musicTracks.length);}
+function musicTogglePlay(){if(musicPlaying||musicLoading){++musicRequest;musicLoading=false;musicStop();musicMessage('');musicRefresh();}else musicPlay();}
+document.getElementById('musicSeek').addEventListener('input',e=>{if(!musicBuffer)return;const playing=musicPlaying;musicStop();musicOffset=Math.min(musicBuffer.duration-0.001,Number(e.target.value)/1000*musicBuffer.duration);if(playing)musicStart();musicSync();});
+document.getElementById('musicVolume').addEventListener('input',e=>{if(musicGain)musicGain.gain.value=Number(e.target.value)/100;});
+setInterval(()=>{if(musicPlaying)musicSync();},250);
+
+function openPhoneApp(name) {
+  if(name==='music')renderMusicList();
+  if(name==='people'){peopleGroup=-1;peoplePerson=-1;renderPeople();}
+  document.querySelectorAll('.phone-view').forEach(view => {
+    view.classList.toggle('active', view.dataset.phoneView === name);
+  });
+}
+function synchronizePhoneClock() {
+  const time = document.getElementById('time').textContent.trim();
+  document.getElementById('phoneClock').textContent = time;
+  document.getElementById('phoneSmallClock').textContent = time;
+  document.getElementById('phoneDate').textContent = document.getElementById('date').textContent.trim();
+}
+
+function switchPanel(name) {
+
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.toggle(
+      "active",
+      panel.id === "panel-" + name
+    );
+  });
+
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.panel === name
+    );
+  });
+
+}
+
+
+/* ========================================
+   STORYENGINE VARIABLE MANAGEMENT
+======================================== */
+
+const statusDefaults = {
+  player_name: "UNKNOWN",
+  date: "不明",
+  time: "--:--",
+  location: "不明",
+  weather: "不明",
+  objective: "自由行動",
+  condition: "不明",
+  inventory: "なし"
+};
+
+function readVariable(data, key) {
+
+  if (!data || typeof data.getValue !== "function") {
+    return undefined;
+  }
+
+  return data.getValue(key)
+    ?? data.getValue("var_" + key);
+
+}
+
+
+function bankInteger(value){
+  if(typeof value==='string' && /^\d+$/.test(value.trim())) value=Number(value);
+  return typeof value==='number' && Number.isSafeInteger(value) && value>=0 ? value : null;
+}
+function updateBank(data){
+  const owner=document.getElementById('player_name').textContent.trim();
+  document.getElementById('bankOwner').textContent=(!owner||owner==='UNKNOWN'||owner==='不明'||owner.includes('{{'))?'不明':owner;
+  const raw=readVariable(data,'bank_balance');
+  const balance=bankInteger(raw);
+  const balanceNote=document.getElementById('bankBalanceNote');
+  if(balance!==null){document.getElementById('bankBalance').textContent=balance.toLocaleString('en-US');balanceNote.textContent='口座データ取得済み';}
+  else balanceNote.textContent=raw==null?'残高データ未取得（最終表示を維持）':'残高データ形式エラー（最終表示を維持）';
+  const history=readVariable(data,'bank_history');
+  const note=document.getElementById('bankHistoryNote');
+  if(history==null){note.textContent='履歴データ未取得（最終表示を維持）';return;}
+  try{
+    const records=typeof history==='string'?JSON.parse(history):history;
+    if(!Array.isArray(records)||!records.every(r=>r&&typeof r.date==='string'&&typeof r.time==='string'&&typeof r.description==='string'&&['deposit','withdrawal'].includes(r.type)&&bankInteger(r.amount)>0))throw Error('invalid history');
+    const root=document.getElementById('bankHistory');
+    const fragment=document.createDocumentFragment();
+    function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
+    if(!records.length)add(fragment,'bank-empty','取引記録はありません');
+    records.slice(0,10).forEach(r=>{const row=add(fragment,'bank-record','');add(row,'bank-record-date',r.date+' '+r.time);add(row,'bank-record-desc',r.description);add(row,'bank-amount bank-'+r.type,(r.type==='deposit'?'+':'−')+bankInteger(r.amount).toLocaleString('en-US')+' C');});
+    root.replaceChildren(fragment);note.textContent='';
+  }catch(e){note.textContent='履歴データ形式エラー（最終表示を維持）';}
+}
+
+function updateSchedule(data){
+  const date=document.getElementById('date').textContent.trim();
+  const managed=readVariable(data,'schedule_date');
+  const raw=readVariable(data,'daily_schedule');
+  const root=document.getElementById('scheduleList');
+  document.getElementById('scheduleDate').textContent=date;
+  let records=[],message='本日の予定はありません';
+  if(!date||date==='不明'||managed==null||raw==null){message='データ取得待ち';}
+  else if(date===String(managed).trim()){
+    try{
+      const parsed=typeof raw==='string'?JSON.parse(raw):raw;
+      if(!Array.isArray(parsed)||!parsed.every(r=>r&&typeof r.time==='string'&&/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(r.time)&&typeof r.title==='string'&&r.title.trim()&&typeof r.done==='boolean'))throw Error('invalid schedule');
+      records=parsed.slice().sort((a,b)=>a.time.localeCompare(b.time));
+    }catch(e){message='予定データ形式エラー';}
+  }
+  const done=records.filter(r=>r.done).length;
+  document.getElementById('scheduleCount').textContent='完了 '+done+' / '+records.length+' 件';
+  document.getElementById('scheduleFill').style.width=(records.length?100*done/records.length:0)+'%';
+  const fragment=document.createDocumentFragment();
+  function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
+  if(!records.length)add(fragment,'schedule-empty',message);
+  records.forEach(r=>{const row=add(fragment,'schedule-row','');row.dataset.done=String(r.done);add(row,'schedule-time',r.time);add(row,'schedule-title',r.title);const mark=add(row,'schedule-mark',r.done?'✓':'○');mark.setAttribute('aria-label',r.done?'完了':'未完了');});
+  root.replaceChildren(fragment);
+}
+
+function updateTasks(data){
+  const raw=readVariable(data,'active_tasks');
+  const note=document.getElementById('taskNote');
+  if(raw==null){note.textContent='タスクデータ未取得（最終表示を維持）';return;}
+  try{
+    const records=typeof raw==='string'?JSON.parse(raw):raw;
+    if(!Array.isArray(records)||!records.every(r=>r&&typeof r.title==='string'&&r.title.trim()&&typeof r.description==='string'&&typeof r.date==='string'&&r.date.trim()))throw Error('invalid tasks');
+    const fragment=document.createDocumentFragment();
+    function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
+    if(!records.length)add(fragment,'task-empty','進行中のタスクはありません');
+    records.forEach(r=>{const card=add(fragment,'task-card','');add(card,'task-title',r.title);add(card,'task-description',r.description);add(card,'task-date','開始日：'+r.date);add(card,'task-state','● 進行中');});
+    document.getElementById('taskList').replaceChildren(fragment);
+    document.getElementById('taskCount').textContent=String(records.length);
+    note.textContent='';
+  }catch(e){note.textContent='タスクデータ形式エラー（最終表示を維持）';}
+}
+
+function updateIdentity(){
+  const name=document.getElementById('player_name').textContent.trim();
+  const ready=!!name && name!=='UNKNOWN' && name!=='不明' && !name.includes('{{');
+  document.getElementById('identityName').textContent=ready?name:'不明';
+  const note=document.getElementById('identityNote');
+  note.dataset.ready=String(ready);
+  note.textContent=ready?'認証済み / VERIFIED':'氏名データ取得待ち';
+}
+
+function onUpdateData(data) {
+
+  Object.keys(statusDefaults).forEach(key => {
+
+    const element = document.getElementById(key);
+
+    if (!element) return;
+
+    const value = readVariable(data, key);
+
+    if (
+      value === undefined ||
+      value === null ||
+      String(value).trim() === ""
+    ) {
+      return;
+    }
+
+    if (key === "time") {
+      // Extract a valid 24-hour time; retain the last valid display otherwise.
+      const match = String(value).normalize("NFKC").match(/(?:^|[^0-9:])([01]?[0-9]|2[0-3]):([0-5][0-9])(?![0-9:])/);
+      if (match) element.textContent = match[1].padStart(2, "0") + ":" + match[2];
+      return;
+    }
+
+    element.textContent = String(value);
+
+  });
+
+  synchronizePhoneClock();
+  updateBank(data);
+  updateSchedule(data);
+  updateTasks(data);
+  updateIdentity();
+  if(document.querySelector('[data-phone-view="people"].active')) renderPeople(false);
+
+  const rawVital = readVariable(data, "vital_status");
+
+  if (
+    rawVital === undefined ||
+    rawVital === null ||
+    String(rawVital).trim() === ""
+  ) {
+
+    document.getElementById("vitalNotice").textContent =
+      hasLiveVital
+        ? "LIVE DATA UNAVAILABLE / 最終取得値"
+        : "AWAITING LIVE DATA / 仮表示";
+
+    return;
+
+  }
+
+  const hp = Number(rawVital);
+
+  if (!Number.isFinite(hp)) {
+
+    document.getElementById("vitalNotice").textContent =
+      "INVALID BIOMETRIC DATA / 数値取得エラー";
+
+    return;
+
+  }
+
+  updateVitalStatus(hp, true);
+
+}
+
+
+/* ========================================
+   VITAL STATUS MANAGEMENT
+======================================== */
+
+let currentHP = 100;
+let currentVital = "safe";
+let hasLiveVital = false;
+
+const vitalColors = {
+  safe: "#42f5a1",
+  injured: "#38bdf8",
+  caution: "#ffcf48",
+  critical: "#ff4359",
+  deceased: "#ffffff"
+};
+
+const vitalLabels = {
+  safe: "SAFE",
+  injured: "INJURED",
+  caution: "CAUTION",
+  critical: "CRITICAL",
+  deceased: "DECEASED"
+};
+
+function determineVitalState(hp) {
+
+  if (hp === 0) {
+    return "deceased";
+  }
+
+  if (hp <= 30) {
+    return "critical";
+  }
+
+  if (hp <= 50) {
+    return "caution";
+  }
+
+  if (hp <= 70) {
+    return "injured";
+  }
+
+  return "safe";
+
+}
+
+function updateVitalStatus(hp, live = false) {
+
+  currentHP = Math.max(
+    0,
+    Math.min(100, Math.round(hp))
+  );
+
+  currentVital = determineVitalState(currentHP);
+
+  if (live) {
+    hasLiveVital = true;
+  }
+
+  const card = document.getElementById("vitalCard");
+  const label = document.getElementById("vitalLabel");
+  const number = document.getElementById("hpNumber");
+  const fill = document.getElementById("hpFill");
+  const notice = document.getElementById("vitalNotice");
+
+  card.dataset.state = currentVital;
+
+  label.textContent = vitalLabels[currentVital];
+
+  number.textContent = currentHP;
+
+  fill.style.width = currentHP + "%";
+
+  notice.textContent = live
+    ? "LIVE BIOMETRIC DATA"
+    : "AWAITING LIVE DATA / 仮表示";
+
+}
+
+
+/* ========================================
+   ANIMATED ECG
+======================================== */
+
+const ecgCanvas = document.getElementById("ecgCanvas");
+const ecgContext = ecgCanvas.getContext("2d");
+
+let ecgPhase = 0;
+let previousFrame = 0;
+
+const ecgPoints = [
+  [0.00, 0],
+  [0.12, 0],
+  [0.18, -0.12],
+  [0.24, 0],
+  [0.35, 0],
+  [0.39, 0.16],
+  [0.43, -0.85],
+  [0.47, 0.44],
+  [0.51, 0],
+  [0.65, 0],
+  [0.73, -0.22],
+  [0.82, 0],
+  [1.00, 0]
+];
+
+function getECGWave(position) {
+
+  for (let i = 1; i < ecgPoints.length; i++) {
+
+    const a = ecgPoints[i - 1];
+    const b = ecgPoints[i];
+
+    if (position <= b[0]) {
+
+      const ratio =
+        (position - a[0]) / (b[0] - a[0]);
+
+      return a[1] + (b[1] - a[1]) * ratio;
+
+    }
+
+  }
+
+  return 0;
+
+}
+
+function drawECG(timestamp) {
+
+  const width = ecgCanvas.clientWidth;
+  const height = ecgCanvas.clientHeight;
+
+  const delta = previousFrame
+    ? Math.min(timestamp - previousFrame, 50)
+    : 16;
+
+  previousFrame = timestamp;
+
+  if (!width || !height || !ecgContext) {
+    requestAnimationFrame(drawECG);
+    return;
+  }
+
+  const ratio = window.devicePixelRatio || 1;
+
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+
+  if (
+    ecgCanvas.width !== pixelWidth ||
+    ecgCanvas.height !== pixelHeight
+  ) {
+    ecgCanvas.width = pixelWidth;
+    ecgCanvas.height = pixelHeight;
+  }
+
+  const ctx = ecgContext;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const color = vitalColors[currentVital];
+
+  /* Background grid */
+
+  ctx.strokeStyle = color + "18";
+  ctx.lineWidth = .7;
+  ctx.shadowBlur = 0;
+  ctx.beginPath();
+
+  for (let x = 0; x <= width; x += 15) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+
+  for (let y = 0; y <= height; y += 15) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+
+  ctx.stroke();
+
+  /* State-specific wave settings */
+
+  let period = 125;
+  let speed = .09;
+  let amplitude = 1;
+  let irregularity = 0;
+
+  switch (currentVital) {
+
+    case "safe":
+
+      period = 125;
+      speed = .09;
+      amplitude = 1;
+      irregularity = 0;
+
+      break;
+
+    case "injured":
+
+      period = 105;
+      speed = .12;
+      amplitude = .95;
+      irregularity = .015;
+
+      break;
+
+    case "caution":
+
+      period = 78;
+      speed = .17;
+      amplitude = 1.1;
+      irregularity = .045;
+
+      break;
+
+    case "critical":
+
+      period = 165;
+      speed = .045;
+      amplitude = .38;
+      irregularity = .065;
+
+      break;
+
+    case "deceased":
+
+      period = 125;
+      speed = 0;
+      amplitude = 0;
+      irregularity = 0;
+
+      break;
+
+  }
+
+  ecgPhase += delta * speed;
+
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.8;
+  ctx.shadowBlur = 9;
+  ctx.shadowColor = color;
+
+  for (let x = 0; x <= width; x++) {
+
+    const position =
+      ((x + ecgPhase) % period) / period;
+
+    let wave =
+      getECGWave(position) * amplitude;
+
+    if (irregularity > 0) {
+
+      wave += Math.sin(
+        x * .45 + ecgPhase * .15
+      ) * irregularity;
+
+    }
+
+    if (currentVital === "critical") {
+
+      wave *= .7 + .3 * Math.sin(
+        (x + ecgPhase) / 90
+      );
+
+    }
+
+    if (currentVital === "deceased") {
+      wave = 0;
+    }
+
+    const y =
+      height * .52 + wave * height * .43;
+
+    if (x === 0) {
+      ctx.moveTo(x, y);
+    } else {
+      ctx.lineTo(x, y);
+    }
+
+  }
+
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  requestAnimationFrame(drawECG);
+
+}
+
+
+/* ========================================
+   GALACTIC ATLAS DATABASE
+======================================== */
+
+function atlas(name, description = "", children = []) {
+  return { name, description, children };
+}
+
+const galacticAtlas = [
+
+  atlas(
+    "ウルトロン宙域",
+    "プルガトリウム大皇国（GPE）の領宙域。領有惑星25、総人口約800億人。",
+    [
+
+      atlas(
+        "惑星ナビラ",
+        "GPEの母星。エデン大陸が40%、ラーテ海が60%を占める。",
+        [
+
+          atlas(
+            "エデン大陸",
+            "面積約3億9,000万km²。",
+            [
+
+              atlas("北部", "", [
+
+                atlas(
+                  "鉱業都市マテオ",
+                  "エニグマ鉱石・オリハルコンの採掘都市。"
+                ),
+
+                atlas("ボレアス氷原")
+
+              ]),
+
+              atlas("南部", "", [
+
+                atlas("娯楽都市ワンダー"),
+                atlas("湾岸都市ポセイドン"),
+                atlas("商業都市バビロン"),
+                atlas("サマル砂漠")
+
+              ]),
+
+              atlas("東部", "", [
+
+                atlas(
+                  "学園都市アカデミア",
+                  "小学校・中学校・高等学校・大学・大学院など、多様な教育機関が集まる学園都市。"
+                ),
+
+                atlas("シリウス大森林"),
+                atlas("ネレイド湿原")
+
+              ]),
+
+              atlas("西部", "", [
+
+                atlas(
+                  "副都シオン",
+                  "",
+                  [
+
+                    atlas(
+                      "ナビラ大議事堂",
+                      "大皇国議会の議事堂。"
+                    ),
+
+                    atlas(
+                      "ソブリン銀行本店",
+                      "ソブリン銀行の本店。"
+                    )
+
+                  ]
+                ),
+
+                atlas("工業都市ヘパイストス"),
+                atlas("沿岸都市ネプチューン")
+
+              ]),
+
+              atlas("中央部", "", [
+
+                atlas(
+                  "首都カナン",
+                  "",
+                  [
+
+                    atlas(
+                      "エルテナ宮殿",
+                      "バレンタイン皇室の住居。"
+                    ),
+
+                    atlas(
+                      "グリーンハウス",
+                      "GPE内閣府の建物。"
+                    ),
+
+                    atlas(
+                      "カナン警視庁",
+                      "ナビラ警察（NP）の総本部。"
+                    )
+
+                  ]
+                ),
+
+                atlas("農畜産都市アルマ"),
+                atlas("アトラス山脈")
+
+              ])
+
+            ]
+          ),
+
+          atlas(
+            "ラーテ海",
+            "惑星ナビラの表面の60%を占める海洋。"
+          )
+
+        ]
+      )
+
+    ]
+  ),
+
+  atlas(
+    "ゲルモニア宙域",
+    "ネメシス帝国（NE）の領宙域。領有惑星20、総人口約600億人。",
+    [
+
+      atlas(
+        "惑星ヴァルゴス",
+        "NEの母星。ゲルマニア大陸が65%、アルヴィス海が35%を占める。",
+        [
+
+          atlas(
+            "ゲルマニア大陸",
+            "面積約2億8,000万km²。",
+            [
+
+              atlas("北部", "", [
+
+                atlas("要塞都市フリード"),
+
+                atlas(
+                  "鉱業都市ガンツ",
+                  "エニグマ鉱石・ミスリルの採掘都市。"
+                ),
+
+                atlas("ウルフィ山脈"),
+                atlas("ノルド氷河")
+
+              ]),
+
+              atlas("南部", "", [
+
+                atlas("闘技都市グラディウス"),
+                atlas("ヴァルカン火山帯")
+
+              ]),
+
+              atlas("東部", "", [
+
+                atlas("重工業都市アイゼン"),
+                atlas("軍事都市ヴォルフ")
+
+              ]),
+
+              atlas("西部", "", [
+
+                atlas("商業都市ハンゼ"),
+                atlas("シュヴァルツ大森林")
+
+              ]),
+
+              atlas("中央部", "", [
+
+                atlas(
+                  "帝都ベルニア",
+                  "",
+                  [
+
+                    atlas(
+                      "パンテオン宮殿",
+                      "エーデルライヒ皇室の住居。"
+                    ),
+
+                    atlas(
+                      "ヴァレンベルク銀行本店",
+                      "ヴァレンベルク銀行の本店。"
+                    ),
+
+                    atlas(
+                      "コロッセウム",
+                      "帝都ベルニア中央部に位置する闘技場。"
+                    ),
+
+                    atlas(
+                      "ベルニア警視庁",
+                      "ヴァルゴス警察（VP）の総本部。"
+                    )
+
+                  ]
+                ),
+
+                atlas("カイザー大平原")
+
+              ])
+
+            ]
+          ),
+
+          atlas(
+            "アルヴィス海",
+            "惑星ヴァルゴスの表面の35%を占める海洋。"
+          )
+
+        ]
+      )
+
+    ]
+  ),
+
+  atlas(
+    "スラヴィア宙域",
+    "アルカディア連邦（AF）の領宙域。領有惑星15、総人口約500億人。",
+    [
+
+      atlas(
+        "惑星ルシア",
+        "AFの母星。スラヴァ大陸が70%、オケアン海が30%を占める。",
+        [
+
+          atlas(
+            "スラヴァ大陸",
+            "面積約1億2,000万km²。",
+            [
+
+              atlas("北部", "", [
+
+                atlas(
+                  "鉱業都市シルベア",
+                  "オリハルコン・ミスリルの採掘都市。"
+                ),
+
+                atlas("セヴェル永久凍土帯")
+
+              ]),
+
+              atlas("南部", "", [
+
+                atlas("農業都市クラスノ"),
+                atlas("チェルノ大草原")
+
+              ]),
+
+              atlas("東部", "", [
+
+                atlas("軍港都市ヴラディク"),
+                atlas("バイカル湖")
+
+              ]),
+
+              atlas("西部", "", [
+
+                atlas("重工業都市レニングラード"),
+                atlas("科学研究都市ノヴァ"),
+                atlas("ウラル山脈")
+
+              ]),
+
+              atlas("中央部", "", [
+
+                atlas(
+                  "首都モスコー",
+                  "",
+                  [
+
+                    atlas(
+                      "クレムルン宮殿",
+                      "旧ラマノフ王朝の宮殿。現在はGCK本部、GCK情報局およびGCK直属軍の本部が置かれている。"
+                    ),
+
+                    atlas(
+                      "人民革命広場",
+                      "革命を主導した共産主義の父、ウラジーミル・フラシチョフの像が建つ広場。"
+                    )
+
+                  ]
+                ),
+
+                atlas("革命都市ミール"),
+                atlas("ヴォルガ大平原")
+
+              ])
+
+            ]
+          ),
+
+          atlas(
+            "オケアン海",
+            "惑星ルシアの表面の30%を占める海洋。"
+          )
+
+        ]
+      )
+
+    ]
+  ),
+
+  atlas(
+    "イングリア宙域",
+    "レガリア連合王国（UKR）の領宙域。領有惑星20、総人口約650億人。",
+    [
+
+      atlas(
+        "惑星エルドア",
+        "UKRの母星。アルビオン大陸が55%、タムズ海が45%を占める。",
+        [
+
+          atlas(
+            "アルビオン大陸",
+            "面積約1億6,500万km²。",
+            [
+
+              atlas("北部", "", [
+
+                atlas("鉱業都市セルン"),
+                atlas("古都エディン"),
+                atlas("ハイランド山脈"),
+                atlas("ローレン湖")
+
+              ]),
+
+              atlas("南部", "", [
+
+                atlas("美食都市ベルモント"),
+                atlas("保養都市リヴィエラ"),
+                atlas("ロゼール丘陵")
+
+              ]),
+
+              atlas("東部", "", [
+
+                atlas(
+                  "金融都市ウェストミンスター",
+                  "",
+                  [
+
+                    atlas(
+                      "フィオリーノ銀行本店",
+                      "フィオリーノ銀行の本店。"
+                    )
+
+                  ]
+                ),
+
+                atlas("貿易港都市ドーバー")
+
+              ]),
+
+              atlas("西部", "", [
+
+                atlas("芸術都市フィレンツェ"),
+                atlas("音楽都市ヴェルディ"),
+                atlas("ローズ大森林")
+
+              ]),
+
+              atlas("中央部", "", [
+
+                atlas(
+                  "王都ロドン",
+                  "",
+                  [
+
+                    atlas(
+                      "アヴァロン王宮",
+                      "オルドリッジ王家の住居。"
+                    ),
+
+                    atlas(
+                      "ロドン警視庁",
+                      "エルドア警察（EP）の総本部。"
+                    ),
+
+                    atlas(
+                      "オルフェウス大劇場",
+                      "オペラやバレエなどが上演される大劇場。"
+                    )
+
+                  ]
+                ),
+
+                atlas("貴族都市ウィンザー"),
+                atlas("エリゼ大平原")
+
+              ])
+
+            ]
+          ),
+
+          atlas(
+            "タムズ海",
+            "惑星エルドアの表面の45%を占める海洋。"
+          )
+
+        ]
+      )
+
+    ]
+  ),
+
+  atlas(
+    "ジュニーブ宙域",
+    "銀河連合国（GUN）の本拠地が存在する宙域。32の独立した中小国家が存在する。",
+    [
+
+      atlas(
+        "惑星オリンピア",
+        "銀河連合国の本拠地。人口約100億人。ヘルヴェティア大陸が30%、レマン海が70%を占める。",
+        [
+
+          atlas(
+            "ヘルヴェティア大陸",
+            "面積約5,000万km²。",
+            [
+
+              atlas("北部", "", [
+
+                atlas(
+                  "鉱業都市ラゴス",
+                  "生命結晶体・エニグマ鉱石の採掘都市。"
+                ),
+
+                atlas("金融都市チューリス"),
+                atlas("ライン大森林")
+
+              ]),
+
+              atlas("南部", "", [
+
+                atlas("観光都市ルガーノ"),
+                atlas("アルピナ山脈")
+
+              ]),
+
+              atlas("東部", "", [
+
+                atlas("医療都市ダヴォス"),
+                atlas("研究都市オリンポス"),
+                atlas("サンモリッツ氷河")
+
+              ]),
+
+              atlas("西部", "", [
+
+                atlas("国際交流都市ジュネーヴ"),
+                atlas("ローザン湖")
+
+              ]),
+
+              atlas("中央部", "", [
+
+                atlas(
+                  "首都セントラル",
+                  "",
+                  [
+
+                    atlas(
+                      "ギャラクティックセキュリティタワー",
+                      "銀河安全保障委員会（GSC）の本部。"
+                    ),
+
+                    atlas(
+                      "バベルタワー",
+                      "銀河通信社の本社ビル。"
+                    ),
+
+                    atlas(
+                      "トルータワー",
+                      "銀河タイムズの本社ビル。"
+                    ),
+
+                    atlas(
+                      "セントラル警視庁",
+                      "オリンピア警察（OP）の総本部。"
+                    )
+
+                  ]
+                ),
+
+                atlas("商業都市ベルン"),
+                atlas("ヘルヴェティア大平原")
+
+              ])
+
+            ]
+          ),
+
+          atlas(
+            "レマン海",
+            "惑星オリンピアの表面の70%を占める海洋。"
+          )
+
+        ]
+      )
+
+    ]
+  ),
+
+  atlas(
+    "ステルベン宙域",
+    "いずれの国家にも属さない無法地帯『レイヴン』。傭兵ギルド『アイアン』の本拠地。",
+    [
+
+      atlas("惑星ノクス"),
+      atlas("惑星カロン"),
+      atlas("惑星ハデス")
+
+    ]
+  )
+
+];
+
+
+/* ========================================
+   ATLAS RENDERING
+======================================== */
+
+const atlasFlags = {
+  "ウルトロン宙域": ["プルガトリウム大皇国（GPE）", "プルガトリウム大皇国のマーチ"],
+  "ゲルモニア宙域": ["ネメシス帝国（NE）", "ネメシス帝国のマーチ"],
+  "スラヴィア宙域": ["アルカディア連邦（AF）", "アルカディア連邦のマーチ"],
+  "イングリア宙域": ["レガリア連合王国（UKR）", "レガリア連合王国のマーチ"],
+  "ジュニーブ宙域": ["銀河連合国（GUN）", "銀河連合国のマーチ"],
+  "ステルベン宙域": ["レイヴン（RFT）", "レイヴン"],
+  "プロメテウス（PRM）": ["プロメテウス（PRM）", "偽りの神"]
+};
+function appendAtlasFlag(parent, key) {
+  const flag = atlasFlags[key];
+  if (!flag) return;
+  const img = document.createElement("img");
+  img.className = "atlas-flag";
+  img.alt = flag[0] + "の旗";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("error", () => { img.hidden = true; });
+  img.src = musicArtworkBase + encodeURIComponent(flag[1]) + ".png";
+  const label = document.createElement("div");
+  label.className = "atlas-flag-name";
+  label.textContent = flag[0];
+  parent.append(img, label);
+}
+
+function createAtlasNode(node) {
+
+  if (node.children && node.children.length > 0) {
+
+    const details = document.createElement("details");
+    details.className = "atlas-node";
+
+    const summary = document.createElement("summary");
+    summary.textContent = node.name;
+
+    details.appendChild(summary);
+    appendAtlasFlag(details, node.name);
+
+    if (node.description) {
+
+      const description = document.createElement("div");
+
+      description.className = "atlas-description";
+      description.textContent = node.description;
+
+      details.appendChild(description);
+
+    }
+
+    const children = document.createElement("div");
+
+    children.className = "atlas-children";
+
+    node.children.forEach(child => {
+      children.appendChild(createAtlasNode(child));
+    });
+
+    details.appendChild(children);
+
+    return details;
+
+  }
+
+  const leaf = document.createElement("div");
+  leaf.className = "atlas-leaf";
+
+  const name = document.createElement("div");
+
+  name.className = "atlas-leaf-name";
+  name.textContent = node.name;
+
+  leaf.appendChild(name);
+
+  if (node.description) {
+
+    const description = document.createElement("div");
+
+    description.className = "atlas-leaf-description";
+    description.textContent = node.description;
+
+    leaf.appendChild(description);
+
+  }
+
+  return leaf;
+
+}
+
+function initializeAtlas() {
+
+  const container = document.getElementById("atlasContent");
+
+  container.textContent = "";
+
+  galacticAtlas.forEach(node => {
+    container.appendChild(createAtlasNode(node));
+  });
+  const faction = document.createElement("details");
+  faction.className = "atlas-node";
+  const heading = document.createElement("summary");
+  heading.textContent = "プロメテウス（PRM）";
+  faction.appendChild(heading);
+  appendAtlasFlag(faction, "プロメテウス（PRM）");
+  const note = document.createElement("div");
+  note.className = "atlas-description";
+  note.textContent = "勢力情報 / 領宙域の登録なし";
+  faction.appendChild(note);
+  container.appendChild(faction);
+
+}
+
+
+/* ========================================
+   GALACTIC HISTORY DATABASE
+======================================== */
+
+const galacticHistory = [
+
+  [
+    1,
+    "銀河歴制定",
+    "西暦4897年、地球文明が崩壊。銀河各地へ移住した人類は、西暦に代わる新たな暦として銀河歴を制定。"
+  ],
+
+  [
+    5,
+    "プルガトリウム大皇国建国",
+    "ペルセウス・バレンタインが惑星ナビラにてプルガトリウム大皇国を建国。初代皇帝に即位し、バレンタイン皇室を創設。"
+  ],
+
+  [
+    12,
+    "プロメテウス結成",
+    "地球脱出後、いずれの惑星にも定住できず、他の移民集団にも合流できなかった者たちによって、小規模な秘密結社プロメテウスが結成される。当初は行き場を失った人々の相互扶助を目的とする組織であった。"
+  ],
+
+  [
+    23,
+    "ネメシス帝国建国",
+    "アルベルト・エーデルライヒが惑星ヴァルゴスの諸勢力を武力で統一し、ネメシス帝国を建国。初代皇帝に即位し、エーデルライヒ皇室を創設。"
+  ],
+
+  [
+    38,
+    "レガリア連合王国建国",
+    "アーサー・オルドリッジが惑星エルドアの諸王国を統合し、レガリア連合王国を建国。初代国王に即位し、オルドリッジ王家を創設。"
+  ],
+
+  [
+    51,
+    "ルシア帝国建国・ラマノフ王朝成立",
+    "ニコライ・ラマノフが惑星ルシアを統一し、ルシア帝国を建国。初代皇帝に即位し、絶対君主制を確立する。首都モスコーのクレムルン宮殿を皇室の居城とし、約260年間にわたるラマノフ王朝の統治が始まる。"
+  ],
+
+  [
+    76,
+    "スウィス共和国建国",
+    "惑星オリンピアにて永世中立主義を掲げるスウィス共和国が建国された。"
+  ],
+
+  [
+    153,
+    "プロメテウスの宗教化",
+    "国家の発展から取り残された人々を取り込みながら拡大したプロメテウスは、既存の国家や社会秩序を否定する宗教思想を形成。"
+  ],
+
+  [
+    214,
+    "第一次銀河大戦勃発",
+    "各国の領宙域拡大政策と資源獲得競争を背景に、銀河史上初となる大規模な国家間戦争が勃発。"
+  ],
+
+  [
+    231,
+    "第一次銀河大戦終結",
+    "スウィス共和国の仲介によって講和条約が締結され、第一次銀河大戦が終結。"
+  ],
+
+  [
+    235,
+    "銀河連盟創設",
+    "戦争の再発防止と国際協調を目的とする国際組織「銀河連盟」が設立される。本部は永世中立国であるスウィス共和国の惑星オリンピアに置かれる。しかし、独自の軍事力や強制執行権を持たず、その活動は加盟国の協力に依存していた。"
+  ],
+
+  [
+    312,
+    "ルシア革命",
+    "ウラジーミル・フラシチョフ率いる革命勢力が、皇族や貴族による支配に反発して武装蜂起。ラマノフ王朝を打倒し、ルシア帝国が崩壊。"
+  ],
+
+  [
+    315,
+    "アルカディア連邦建国",
+    "ウラジーミル・フラシチョフがアルカディア連邦を建国し、初代総書記に就任。共産主義を国家理念とする一党独裁体制が確立。"
+  ],
+
+  [
+    328,
+    "GCK創設",
+    "革命政権の維持と国家安全保障を目的として、総書記直属の巨大政府機関GCKが設立される。旧ラマノフ王朝のクレムルン宮殿がGCK本部となる。"
+  ],
+
+  [
+    407,
+    "第二次銀河大戦勃発",
+    "領宙域問題と国家間の思想的対立が激化し、第二次銀河大戦が勃発。銀河連盟による外交的調停は失敗に終わる。"
+  ],
+
+  [
+    429,
+    "第二次銀河大戦終結",
+    "長期にわたる戦争によって各国が疲弊し、停戦協定が締結。"
+  ],
+
+  [
+    432,
+    "銀河連盟再編",
+    "第二次銀河大戦を防げなかった反省から銀河連盟が再編される。監視・査察・経済制裁に関する権限が拡大されるが、依然として独立した軍事力と強制執行能力を持たなかった。"
+  ],
+
+  [
+    468,
+    "プロメテウスのテロ組織化",
+    "二度の銀河大戦による社会的混乱を背景に、かつて小規模な秘密結社であったプロメテウスは、メシアの降臨を至上目的とする巨大な宗教的テロ組織へと変貌。既存の銀河文明の崩壊こそがメシア降臨の条件であると唱え、各国でテロ活動を展開。銀河連盟によって国際テロ組織に指定される。"
+  ],
+
+  [
+    583,
+    "第三次銀河大戦勃発",
+    "主要国家間の対立が再び激化し、銀河全域を巻き込む史上最大規模の戦争へと発展。"
+  ],
+
+  [
+    591,
+    "オリンピア外交危機",
+    "銀河連盟の本部を置くスウィス共和国に対し、交戦各国が外交的・経済的圧力を加える。スウィス共和国の国家的利益と銀河連盟の中立性が衝突し、国際組織が特定の主権国家に依存することの限界が露呈。"
+  ],
+
+  [
+    597,
+    "スウィス共和国解体",
+    "スウィス共和国は、銀河連盟が外国からの外交的圧力や国家的利益に左右されることを防ぐため、自ら国家としての主権を放棄することを決定。惑星オリンピアおよびジュニーブ宙域の統治権を銀河連盟へ移譲。"
+  ],
+
+  [
+    598,
+    "銀河連合国創設",
+    "銀河連盟が銀河連合国（GUN）へと再編される。いずれの国家にも属さず、独自の領宙域・行政機構・軍事力を保有する独立国際組織として再誕する。最高統治機関として銀河安全保障委員会（GSC）が設立。"
+  ],
+
+  [
+    601,
+    "第三次銀河大戦終結",
+    "銀河連合国による軍事介入と和平交渉によって第三次銀河大戦が終結。"
+  ],
+
+  [
+    605,
+    "銀河安全保障憲章制定",
+    "銀河の安全保障を脅かす国家・組織に対し、銀河連合国が監視・捜査・査察・制裁・軍事介入を行う強制執行権が正式に確立。"
+  ],
+
+  [
+    620,
+    "ギャラクティックセキュリティタワー完成",
+    "惑星オリンピアの首都セントラルに銀河安全保障委員会の本部となるギャラクティックセキュリティタワーが完成する。銀河の平和と国際協調の象徴となる。"
+  ],
+
+  [
+    718,
+    "レイヴン誕生",
+    "三度の銀河大戦によって統治機構を失ったステルベン宙域に、流浪者・傭兵・犯罪組織が集結。いずれの国家にも属さない独立した無法地帯『レイヴン』が形成された。"
+  ],
+
+  [
+    742,
+    "傭兵ギルド「アイアン」創設",
+    "レイヴンを本拠地とする銀河規模の傭兵ギルド「アイアン」が創設される。アイアンの創始者は伝説の傭兵と呼ばれた男、通称ウルトラボス。国家や思想に縛られず、戦士が自らの意思で戦う場所を作るという理念のもと、銀河各地の傭兵を集結させる。その後、各国に支部を設立し、国家や民間組織からの依頼を受ける巨大傭兵組織へと成長。"
+  ],
+
+  [
+    944,
+    "カマロフの総書記就任",
+    "イワン・カマロフがアルカディア連邦の総書記に就任。"
+  ],
+
+  [
+    951,
+    "アイアンの新ギルドマスター就任",
+    "ゼノが傭兵ギルド『アイアン』のギルドマスターに就任。"
+  ],
+
+  [
+    952,
+    "ペルセポネの即位",
+    "ペルセポネ・フォン・エーデルライヒがネメシス帝国皇帝に即位。"
+  ],
+
+  [
+    953,
+    "ブリュンヒルデの即位",
+    "ブリュンヒルデ・オルドリッジがレガリア連合王国国王に即位。"
+  ],
+
+  [
+    957,
+    "プルガトリウム大皇国の立憲君主制への移行",
+    "現GPE皇帝が即位し、GPEを帝政から立憲君主制に移行。"
+  ]
+
+];
+
+
+/* ========================================
+   HISTORY RENDERING
+======================================== */
+
+function initializeHistory() {
+
+  const container =
+    document.getElementById("historyContent");
+
+  container.textContent = "";
+
+  galacticHistory.forEach(event => {
+
+    const entry = document.createElement("article");
+    entry.className = "history-entry";
+
+    const year = document.createElement("div");
+
+    year.className = "history-year";
+    year.textContent = "銀河歴 " + event[0] + " 年";
+
+    const title = document.createElement("div");
+
+    title.className = "history-title";
+    title.textContent = event[1];
+
+    const description = document.createElement("div");
+
+    description.className = "history-description";
+    description.textContent = event[2];
+
+    entry.appendChild(year);
+    entry.appendChild(title);
+    entry.appendChild(description);
+
+    container.appendChild(entry);
+
+  });
+
+}
+
+
+/* ========================================
+   SYSTEM INITIALIZATION
+======================================== */
+
+let systemInitialized = false;
+
+function initializeGalacticSystem() {
+
+  if (systemInitialized) return;
+
+  systemInitialized = true;
+
+  initializeAtlas();
+  initializeHistory();
+  synchronizePhoneClock();
+
+  if (!hasLiveVital) {
+    updateVitalStatus(100, false);
+  }
+
+  requestAnimationFrame(drawECG);
+
+}
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeGalacticSystem
+  );
+
+} else {
+
+  initializeGalacticSystem();
+
+}
+
+</script>
