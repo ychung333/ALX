@@ -11,8 +11,8 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 今回変換する5曲のみ
 TRACKS = [
-    "オープニング",
-    "約束の日",
+    "コードブラック",
+    "聖なる信仰",
 ]
 
 success = 0
