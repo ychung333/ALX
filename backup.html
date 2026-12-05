@@ -676,14 +676,46 @@ html, body {
 /* ACTIVE TASKS */
 .phone-icon-tasks{background:linear-gradient(145deg,#65b9c9,#397e8c 60%,#214757)}
 .task-card{background:#102637;border:1px solid #28475a;border-radius:8px;padding:10px;margin-bottom:9px;overflow-wrap:anywhere}.task-title{font-size:12px;font-weight:bold;color:#e5f4ff}.task-title::before{content:"○ ";color:#65e7ff}.task-description{font-size:11px;color:#a7c4d4;white-space:pre-wrap;margin:6px 0}.task-date{font-size:10px;color:#8fb7c9}.task-state{font-size:10px;color:#ffcf48;margin-top:4px}.task-empty,.task-note{font-size:11px;color:#8fb7c9;padding:5px 2px}.task-note:empty{display:none}
+
+/* TASK COMMUNICATION */
+.task-field{margin:7px 0;color:#d8edf5;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.task-field-label{display:block;color:#8fb7c9;font-size:10px}.task-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;border-top:1px solid #28475a;margin-top:8px;padding-top:5px}.task-action{width:100%;padding:9px;margin-top:8px;border:1px solid #39849c;border-radius:6px;background:#15394b;color:#65e7ff;font:inherit;cursor:pointer}.task-action:disabled{opacity:.45;cursor:default}.task-action.secondary{background:transparent;color:#a7c4d4}.task-warning{color:#ffcf48;font-size:11px;margin:8px 0}.task-dialog{background:#102637;border:1px solid #39849c;border-radius:8px;padding:12px;margin-bottom:10px}.task-dialog[hidden]{display:none}.task-dialog h3{margin:0 0 8px;color:#65e7ff;font-size:14px}.task-priority{color:#ffcf48;font-size:10px}.task-state{color:#65e7ff}.task-dialog-actions{display:flex;gap:8px}.task-dialog-actions button{flex:1;min-width:0}
 /* ATLAS FLAGS */
 .atlas-flag{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border:1px solid #39849c;border-radius:5px;margin:8px 0;background:#071522}.atlas-flag[hidden]{display:none}.atlas-flag-name{color:#65e7ff;font-size:12px;font-weight:bold;padding:0 4px;overflow-wrap:anywhere}
 /* ENCYCLOPEDIA */
 .phone-icon-encyclopedia{background:linear-gradient(145deg,#50b6aa,#276d79 60%,#18394e)}
 .ency-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 8px;margin-bottom:7px;border:1px solid #28475a;border-radius:8px;background:#102637;color:#e5f4ff;font:inherit;cursor:pointer;overflow-wrap:anywhere}.ency-row strong{flex:1;min-width:0;font-size:12px}.ency-row small{color:#8fb7c9;font-size:10px}.ency-thumb{width:48px;height:48px;object-fit:contain;flex:none;border-radius:4px}.ency-image{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;margin:0 auto 12px;border-radius:6px}.ency-image[hidden],.ency-thumb[hidden]{display:none}.ency-detail{background:#102637;border:1px solid #28475a;border-radius:8px;padding:10px;overflow-wrap:anywhere}.ency-detail h3{color:#65e7ff;font-size:15px;margin:0 0 8px}.ency-detail p{font-size:12px;line-height:1.8;margin:0;white-space:pre-wrap}.ency-rank{margin-bottom:7px;border-left:3px solid var(--rank-color)}.ency-rank h3{color:var(--rank-color);font-size:12px}.ency-rank p{font-size:11px}
+
+/* TABLET: fill the available panel without outer scrolling */
+#panel-phone .phone-scroll{flex:1;min-height:0;min-width:0;overflow:hidden;align-items:stretch;padding:4px 0 6px}
+#panel-phone .smartphone{width:100%;max-width:100%;height:100%;min-height:0;aspect-ratio:auto;flex:1 1 0;padding:6px;border-radius:20px;box-shadow:inset 0 0 5px #0008}
+#panel-phone .phone-screen{border-radius:13px;min-height:0}
+#panel-phone .phone-camera{width:7px;height:7px;top:3px;border:1px solid #344858}
+#panel-phone .phone-statusbar{height:30px}
+#panel-phone .phone-clock-area{padding:clamp(12px,4vh,32px) 8px 18px}
+#panel-phone .phone-app-grid{gap:18px 8px;padding:8px 12px}
+#panel-phone .phone-app-icon{width:56px;border-radius:14px}
+#panel-phone .phone-app-name{font-size:10px;white-space:normal;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+#panel-phone .phone-view[data-phone-view="home"]{overflow-y:auto}
+#panel-phone .phone-home-space{min-height:8px}
+#panel-phone .phone-page-indicator{flex-shrink:0;margin-bottom:8px}
+#panel-phone .phone-app-content{padding:12px}
+.location-row{display:grid;grid-template-columns:minmax(65px,auto) 1fr;gap:8px;padding:5px 0;border-bottom:1px solid #24546955}.location-row:last-child{border:0}.location-key{color:var(--muted);font-size:10px}.location-detail{overflow-wrap:anywhere;min-width:0}.gst-caption{font-size:10px;color:var(--muted);margin-top:5px}.phone-icon-clock{background:linear-gradient(145deg,#476477,#142333 65%,#050b13)}.world-clock-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 8px;border-bottom:1px solid #28475a}.world-clock-row[data-current="true"]{background:#163849;border-left:2px solid #65e7ff}.world-clock-name{font-size:12px;overflow-wrap:anywhere}.world-clock-note{font-size:10px;color:#8fb7c9}.world-clock-time{font-size:23px;font-variant-numeric:tabular-nums;color:#65e7ff;text-align:right;white-space:nowrap}.world-clock-day{font-size:10px;color:#8fb7c9;text-align:right}.world-clock-local{padding:12px;text-align:center;background:#102637;border:1px solid #28475a;border-radius:8px;margin-bottom:12px}.world-clock-local .world-clock-time{text-align:center;font-size:38px}
+.bank-login-title{text-align:center;color:#e6cb8b;font-size:18px;font-weight:bold;margin:12px 0 4px}.bank-login-note{text-align:center;margin-bottom:18px}.bank-login-button{display:block;width:100%;text-align:left;padding:16px 12px;margin:10px 0;border:1px solid #8b7548;border-radius:10px;background:linear-gradient(145deg,#26303a,#111d29);color:#e6cb8b;font:inherit;cursor:pointer}.bank-login-button strong{display:block;font-size:14px}.bank-login-button small{display:block;color:#a6b4bf;font-size:10px;letter-spacing:1px;margin-top:4px}.bank-login-button:hover,.bank-login-button:focus-visible{border-color:#e6cb8b;background:#303743}
+/* GALACTIC SNS */
+.phone-icon-sns{background:linear-gradient(145deg,#62b6ff,#3154a8 60%,#262653)}.sns-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.sns-button{border:1px solid #39849c;border-radius:7px;background:#15394b;color:#65e7ff;padding:8px 12px;font:inherit;cursor:pointer}.sns-button:disabled{opacity:.45;cursor:default}.sns-secondary{margin-bottom:10px;font-size:10px}.sns-post{display:block;width:100%;text-align:left;background:#102637;border:1px solid #28475a;border-radius:10px;padding:12px;margin:0 0 9px;color:#e5f4ff;font:inherit;overflow-wrap:anywhere}button.sns-post{cursor:pointer}button.sns-post:hover{border-color:#65e7ff}.sns-head{display:flex;gap:9px;align-items:center;margin-bottom:8px}.sns-avatar{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#24465e;color:#65e7ff}.sns-who{min-width:0;flex:1}.sns-author{font-weight:bold;font-size:13px}.sns-meta{color:#8fb7c9;font-size:10px;overflow-wrap:anywhere}.sns-body,.sns-article{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.8}.sns-breaking{color:#ff8790;font-size:10px;font-weight:bold;margin:5px 0}.sns-stats{margin-top:9px}.sns-section{font-size:13px;color:#65e7ff;margin:15px 0 8px}.sns-article{padding:12px;background:#102637;border:1px solid #28475a;border-radius:8px}.sns-empty{padding:24px 8px;text-align:center;color:#8fb7c9}.sns-note{color:#ffcf48;font-size:11px;margin-bottom:8px}.sns-note:empty{display:none}
+
+/* SNS DETAIL: independent newspaper layouts */
+.sns-news-page{background:#f8f9fa;color:#182331;border-radius:8px;overflow:hidden;overflow-wrap:anywhere;font-family:Arial,"Noto Sans JP",sans-serif}.sns-news-masthead{padding:20px 12px;text-align:center;background:#132d48;color:#fff;border-bottom:4px solid #a5b9cd}.sns-news-brand{font-family:serif;font-size:27px;font-weight:bold;letter-spacing:2px}.sns-news-brand-en{font-size:10px;letter-spacing:2px}.sns-news-inner{padding:16px 13px}.sns-news-category{font-size:11px;font-weight:bold;color:#a12632}.sns-news-headline{font-size:clamp(19px,4vw,27px);line-height:1.45;margin:9px 0 12px;color:#182331}.sns-news-date,.sns-news-bureau{font-size:11px;color:#52616f}.sns-news-byline{margin:12px 0;padding:10px 0;border-top:1px solid #ccd3da;border-bottom:1px solid #ccd3da}.sns-news-reporter{font-size:13px;font-weight:bold}.sns-news-text{font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.sns-news-page.gt{background:#fff9f6}.sns-news-page.gt .sns-news-masthead{background:#a30e20;border-bottom:5px solid #171717}.sns-news-page.gt .sns-news-brand{font-family:Arial,sans-serif;font-weight:900;letter-spacing:0}.sns-news-page.gt .sns-news-headline{color:#171717;font-weight:900;border-left:5px solid #b51125;padding-left:9px}.sns-news-page.gt .sns-news-category{background:#a30e20;color:white;display:inline-block;padding:3px 8px}.sns-news-reactions{padding:0 13px 12px}.sns-news-reactions .sns-section{color:#263b50;border-top:2px solid #263b50;padding-top:10px}.sns-news-page.gt .sns-news-reactions .sns-section{color:#a30e20;border-color:#a30e20}.sns-news-reactions .sns-post{background:transparent;color:#182331;border:0;border-bottom:1px solid #d5d9dd;border-radius:0;padding:10px 0}.sns-news-reactions .sns-meta{color:#52616f}.sns-news-reactions .sns-avatar{background:#e0e6ed;color:#344c63}.sns-thread-post .sns-post{background:transparent;border:0;border-bottom:1px solid #28475a;border-radius:0;margin:0;padding:12px 3px}.sns-thread-post .sns-post:first-child .sns-body{font-size:15px}.sns-thread-post .sns-section{margin:12px 0 0}
+/* SNS centered confirmation */
+#snsOverlay{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,5,12,.78);padding:16px;overscroll-behavior:contain;touch-action:none}
+#snsOverlay[hidden]{display:none}
+#snsDialog{width:min(100%,380px);max-height:100%;overflow:auto;margin:0;padding:20px;box-shadow:0 12px 40px #000b;touch-action:pan-y}
+#snsDialog .task-dialog-actions{margin-top:14px}
+#snsDialog .task-dialog-actions button:last-child{background:#65e7ff;color:#071522;font-weight:bold}
 </style>
 
 <div class="galactic-ui">
+  <div id="snsOverlay" hidden><div id="snsDialog" class="task-dialog" role="dialog" aria-modal="true" aria-label="クレジット消費の確認" hidden></div></div>
 
   <header class="system-header">
 
@@ -734,8 +766,8 @@ html, body {
     </button>
 
     <button class="nav-button" data-panel="phone" onclick="switchPanel('phone')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4 M10 19h4"/></svg>
-      SMARTPHONE
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M10 19h4"/></svg>
+      TABLET
     </button>
 
   </nav>
@@ -834,7 +866,7 @@ html, body {
 
           <div class="status-card">
             <div class="status-label">
-              GALACTIC DATE / 日付
+              LOCAL DATE / 現地日付
             </div>
             <div class="status-value" id="date">不明</div>
           </div>
@@ -846,6 +878,7 @@ html, body {
             <div class="status-value time-value" id="time">
               --:--
             </div>
+            <div class="gst-caption" id="statusGst">GST --:--</div>
           </div>
 
         </div>
@@ -867,7 +900,8 @@ html, body {
               CURRENT LOCATION / 現在地
             </div>
 
-            <div class="status-value" id="location">不明</div>
+            <div class="status-value" id="location"><div class="location-row"><span class="location-key">宙域</span><span class="location-detail">不明</span></div><div class="location-row"><span class="location-key">惑星</span><span class="location-detail">不明</span></div><div class="location-row"><span class="location-key">都市・地点</span><span class="location-detail">不明</span></div><div class="location-row"><span class="location-key">詳細位置</span><span class="location-detail">不明</span></div></div>
+            <div id="locationNotice" class="gst-caption" style="color:#ffcf48" hidden></div>
 
           </div>
 
@@ -910,7 +944,7 @@ html, body {
 
   </section>
 
-  <!-- SMARTPHONE -->
+  <!-- TABLET -->
   <section class="panel" id="panel-phone">
     <div class="phone-scroll"><div class="smartphone"><div class="phone-screen">
       <div class="phone-statusbar"><span id="phoneSmallClock">--:--</span><div class="phone-camera"></div><div class="phone-indicators">
@@ -927,17 +961,23 @@ html, body {
           <button class="phone-app" onclick="openPhoneApp('schedule')"><span class="phone-app-icon phone-icon-schedule"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v6 M22 3v6 M4 13h24 M9 20l4 4 9-8"/></svg></span><span class="phone-app-name">スケジュール</span></button>
           <button class="phone-app" onclick="openPhoneApp('tasks')"><span class="phone-app-icon phone-icon-tasks"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="5" width="20" height="24" rx="3"/><rect x="11" y="3" width="10" height="5" rx="2"/><path d="M11 14h2 M17 14h5 M11 20h2 M17 20h5 M11 25h2 M17 25h5"/></svg></span><span class="phone-app-name">タスク</span></button>
           <button class="phone-app" onclick="openPhoneApp('encyclopedia')"><span class="phone-app-icon phone-icon-encyclopedia"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="21" height="24" rx="2"/><path d="M10 4v24 M14 10h9 M14 15h9 M14 20h6"/></svg></span><span class="phone-app-name">百科大辞典</span></button>
+          <button class="phone-app" onclick="openPhoneApp('clock')"><span class="phone-app-icon phone-icon-clock"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12"/><path d="M16 7v9l6 4"/></svg></span><span class="phone-app-name">銀河時計</span></button>
+          <button class="phone-app" onclick="snsOpen()"><span class="phone-app-icon phone-icon-sns"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12"/><path d="M4 16h24 M8 9h16 M8 23h16"/></svg></span><span class="phone-app-name">銀河SNS</span></button>
         </div><div class="phone-home-space"></div><div class="phone-page-indicator"></div>
       </div>
       <div class="phone-view phone-application" data-phone-view="people"><div class="phone-app-header"><button class="phone-back-button" onclick="peopleBack()">‹ 戻る</button><div class="phone-app-heading">人物図鑑</div></div><div class="phone-app-content" id="peopleScroll"><div class="phone-app-intro"><div class="phone-app-intro-title">CHARACTER DATABASE</div><div class="phone-app-intro-subtitle" id="peopleSubtitle">国家・勢力別人物情報</div></div><div id="peopleContent"></div></div></div>
-      <div class="phone-view phone-application" data-phone-view="bank"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ソブリン銀行</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-account"><div class="bank-label">口座名義</div><div class="bank-owner" id="bankOwner">不明</div><div class="bank-label">個人普通預金残高</div><div class="bank-balance" id="bankBalance">—</div><div class="bank-unit">C</div><div class="bank-note" id="bankBalanceNote">データ取得待ち</div></div><div class="phone-app-intro"><div class="phone-app-intro-title">取引記録</div><div class="phone-app-intro-subtitle">直近10件・最新順</div></div><div class="bank-note" id="bankHistoryNote"></div><div id="bankHistory"><div class="bank-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="bank"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ソブリン銀行</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-login-title">ログイン</div><div class="bank-note bank-login-note">ログインする口座を選択してください</div><button class="bank-login-button" onclick="openPhoneApp('bank-personal')"><strong>個人口座にログイン</strong><small>PERSONAL ACCOUNT</small></button><button class="bank-login-button" onclick="openPhoneApp('bank-national')"><strong>国家口座にログイン</strong><small>SOVEREIGN ACCOUNT</small></button></div></div>
+      <div class="phone-view phone-application" data-phone-view="bank-personal"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('bank')">‹ 戻る</button><div class="phone-app-heading">個人口座</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-account"><div class="bank-label">口座名義</div><div class="bank-owner" id="bankOwner">不明</div><div class="bank-label">個人普通預金残高</div><div class="bank-balance" id="bankBalance">—</div><div class="bank-unit">C</div><div class="bank-note" id="bankBalanceNote">データ取得待ち</div></div><div class="phone-app-intro"><div class="phone-app-intro-title">取引記録</div><div class="phone-app-intro-subtitle">直近10件・最新順</div></div><div class="bank-note" id="bankHistoryNote"></div><div id="bankHistory"><div class="bank-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="bank-national"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('bank')">‹ 戻る</button><div class="phone-app-heading">国家口座</div></div><div class="phone-app-content"><div class="bank-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L16 3l13 8H3Z M6 14v11 M12 14v11 M20 14v11 M26 14v11 M3 26h26v3H3Z"/></svg>SOVEREIGN BANK</div><div class="bank-account"><div class="bank-label">口座名義</div><div class="bank-owner" id="treasuryOwner">プルガトリウム大皇国（GPE）</div><div class="bank-label">国家国庫残高</div><div class="bank-balance" id="treasuryBalance">—</div><div class="bank-unit">C</div><div class="bank-note" id="treasuryBalanceNote">データ取得待ち</div></div><div class="phone-app-intro"><div class="phone-app-intro-title">取引記録</div><div class="phone-app-intro-subtitle">直近10件・最新順</div></div><div class="bank-note" id="treasuryHistoryNote"></div><div id="treasuryHistory"><div class="bank-empty">データ取得待ち</div></div></div></div>
       <div class="phone-view phone-application" data-phone-view="identity"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">電子身分証</div></div><div class="phone-app-content"><div class="identity-card"><div class="identity-brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3L28 8v9c0 6-7 10-12 13C11 27 4 23 4 17V8Z M10 16l4 4 8-9"/></svg>プルガトリウム大皇国<small>DIGITAL IDENTITY CARD</small></div><div class="identity-label">氏名 / NAME</div><div class="identity-value identity-name" id="identityName">不明</div><div class="identity-label">国籍 / NATIONALITY</div><div class="identity-value">プルガトリウム大皇国（GPE）</div><div class="identity-label">身分 / STATUS</div><div class="identity-value identity-rank">GPE皇帝</div><div class="identity-label">所属 / AFFILIATION</div><div class="identity-value">バレンタイン皇室</div><div class="identity-label">発行機関 / ISSUING AUTHORITY</div><div class="identity-value">GPE内務省</div><div class="identity-note" id="identityNote" data-ready="false">氏名データ取得待ち</div></div></div></div>
-      <div class="phone-view phone-application" data-phone-view="music"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ミュージック</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">楽曲一覧</div><div class="phone-app-intro-subtitle">ORIGINAL SOUNDTRACK / 20曲</div></div><div id="musicList"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="music"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">ミュージック</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">楽曲一覧</div><div class="phone-app-intro-subtitle">ORIGINAL SOUNDTRACK / 22曲</div></div><div id="musicList"></div></div></div>
       <div class="phone-view phone-application" data-phone-view="music-player"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('music')">‹ 戻る</button><div class="phone-app-heading">ミュージック</div></div><div class="music-player"><div class="music-cover" id="musicCover"></div><div class="music-title" id="musicTitle"></div><div class="music-caption">Original Soundtrack · 1曲リピート</div><input class="music-range" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="再生位置" disabled><div class="music-times"><span id="musicElapsed">0:00</span><span id="musicDuration">--:--</span></div><div class="music-controls"><button class="music-control" onclick="musicStep(-1)" aria-label="前の曲">|◀</button><button class="music-control music-main" id="musicToggle" onclick="musicTogglePlay()" aria-label="再生">▶</button><button class="music-control" onclick="musicStep(1)" aria-label="次の曲">▶|</button></div><div class="music-volume"><span>音量</span><input class="music-range" id="musicVolume" type="range" min="0" max="100" value="70" aria-label="音量"></div><div class="music-message" id="musicMessage" role="status"></div></div></div>
       
       <div class="phone-view phone-application" data-phone-view="schedule"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">スケジュール</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-subtitle">DAILY SCHEDULE</div><div class="schedule-date" id="scheduleDate">不明</div><div class="schedule-count" id="scheduleCount">完了 0 / 0 件</div><div class="schedule-track"><div class="schedule-fill" id="scheduleFill"></div></div></div><div id="scheduleList"><div class="schedule-empty">データ取得待ち</div></div></div></div>
-      <div class="phone-view phone-application" data-phone-view="tasks"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">タスク</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">進行中のタスク</div><div class="phone-app-intro-subtitle">ACTIVE TASKS / <span id="taskCount">—</span> 件</div></div><div class="task-note" id="taskNote" role="status"></div><div id="taskList"><div class="task-empty">データ取得待ち</div></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="tasks"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">タスク</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">進行中のタスク</div><div class="phone-app-intro-subtitle">ACTIVE TASKS / <span id="taskCount">—</span> 件</div></div><div class="task-note" id="taskNote" role="status"></div><div id="taskDialog" class="task-dialog" hidden></div><div id="taskList"><div class="task-empty">データ取得待ち</div></div></div></div>
       <div class="phone-view phone-application" data-phone-view="encyclopedia"><div class="phone-app-header"><button class="phone-back-button" onclick="encyBack()">‹ 戻る</button><div class="phone-app-heading">百科大辞典</div></div><div class="phone-app-content" id="encyScroll"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC ENCYCLOPEDIA</div><div class="phone-app-intro-subtitle" id="encySubtitle">銀河総合知識データベース</div></div><div id="encyContent"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="sns"><div class="phone-app-header"><button class="phone-back-button" onclick="snsBack()">‹ 戻る</button><div class="phone-app-heading">銀河SNS</div></div><div class="phone-app-content"><div class="sns-toolbar"><div><div class="phone-app-intro-title">GALACTIC SNS</div><div class="phone-app-intro-subtitle">銀河のニュース・投稿・世論</div></div><button class="sns-button" id="snsRefresh" onclick="snsConfirm('feed')">更新</button></div><div id="snsNote" class="sns-note" role="status"></div><div id="snsContent"></div></div></div>
+      <div class="phone-view phone-application" data-phone-view="clock"><div class="phone-app-header"><button class="phone-back-button" onclick="openPhoneApp('home')">‹ 戻る</button><div class="phone-app-heading">銀河時計</div></div><div class="phone-app-content"><div class="phone-app-intro"><div class="phone-app-intro-title">GALACTIC CLOCK</div><div class="phone-app-intro-subtitle">銀河標準時 / GST</div></div><div class="world-clock-local"><div id="worldLocalZone">現在地不明</div><div class="world-clock-time" id="worldLocalTime">--:--</div><div class="world-clock-note" id="worldLocalDate">不明</div></div><div id="worldClockList"></div></div></div>
       <div class="phone-bottom"><button class="phone-home-button" aria-label="ホームに戻る" onclick="openPhoneApp('home')"><span class="phone-home-bar"></span></button></div>
     </div></div></div>
   </section>
@@ -983,7 +1023,7 @@ function renderPeople(resetScroll=true){
 function peopleBack(){if(peoplePerson>=0){peoplePerson=-1;renderPeople();}else if(peopleGroup>=0){peopleGroup=-1;renderPeople();}else openPhoneApp('home');}
 
 
-const musicTracks = ["アルカディア連邦のマーチ", "ネメシス帝国のマーチ", "プルガトリウム大皇国のマーチ", "レイヴン", "レガリア連合王国のマーチ", "冒険", "日常", "銀河連合国のマーチ", "ヴァルハラのワルツ", "ゼロエモーショナル", "偽りの神", "紅蓮の覇王", "黒狼の咆哮", "ジャッジメントアイ", "ゼノコード", "ローズタイフーン", "第五の日", "鋼鉄の姉妹", "オープニング", "約束の日"];
+const musicTracks = ["アルカディア連邦のマーチ", "ネメシス帝国のマーチ", "プルガトリウム大皇国のマーチ", "レイヴン", "レガリア連合王国のマーチ", "冒険", "日常", "銀河連合国のマーチ", "ヴァルハラのワルツ", "ゼロエモーショナル", "偽りの神", "紅蓮の覇王", "黒狼の咆哮", "ジャッジメントアイ", "ゼノコード", "ローズタイフーン", "第五の日", "鋼鉄の姉妹", "オープニング", "約束の日", "コードブラック", "聖なる信仰"];
 const musicBase='https://raw.githubusercontent.com/ychung333/ALX/main/music_png/';
 const musicArtworkBase='https://raw.githubusercontent.com/ychung333/ALX/main/images/music/';
 const musicArtworkEnabled=true;
@@ -1017,6 +1057,8 @@ function renderEncy(){const root=document.getElementById('encyContent');root.rep
 function encyBack(){if(encyItem>=0){encyItem=-1;renderEncy();}else if(encyGroup>=0){encyGroup=-1;renderEncy();}else openPhoneApp('home');}
 
 function openPhoneApp(name) {
+  closeTaskDialog();
+  snsCloseConfirm();
   if(name==='encyclopedia'){encyGroup=-1;encyItem=-1;renderEncy();}
   if(name==='music')renderMusicList();
   if(name==='people'){peopleGroup=-1;peoplePerson=-1;renderPeople();}
@@ -1024,14 +1066,68 @@ function openPhoneApp(name) {
     view.classList.toggle('active', view.dataset.phoneView === name);
   });
 }
+const fixedClockZones = Object.freeze({"ジュニーブ":0,"ウルトロン":3,"ゲルモニア":-5,"イングリア":2,"スラヴィア":-3,"ステルベン":-8});
+let clockState={gstDate:'不明',gstTime:'--:--',location:'不明',custom:{}};
+function clockZoneName(value){return String(value||'').trim().replace(/宙域$/,'').trim();}
+let lastValidLocation=null;
+let locationInvalid=false;
+function locationParts(value=clockState.location){
+  const p=String(value||'').normalize('NFKC').split('|').map(v=>v.trim());
+  const count=p[0]==='地上'?5:p[0]==='宇宙'?4:0;
+  return count&&p.length===count&&p.every(Boolean)?p:null;
+}
+function currentClockZone(){
+  return lastValidLocation?clockZoneName(lastValidLocation[1]):'';
+}
+function renderLocation(){
+  const root=document.getElementById('location');
+  const p=lastValidLocation||['地上','不明','不明','不明','不明'];
+  const labels=p[0]==='地上'?['宙域','惑星','都市・地点','詳細位置']:['宙域','銀河緯度','銀河経度'];
+  root.replaceChildren();
+  labels.forEach((label,i)=>{
+    const row=document.createElement('div');row.className='location-row';
+    const key=document.createElement('span');key.className='location-key';key.textContent=label;
+    const val=document.createElement('span');val.className='location-detail';val.textContent=p[i+1];
+    row.append(key,val);root.appendChild(row);
+  });
+  const notice=document.getElementById('locationNotice');
+  notice.hidden=!locationInvalid;
+  notice.textContent=locationInvalid?(lastValidLocation?'現在地更新失敗 / 最終正常データを表示中':'現在地更新失敗 / データ不明'):'';
+}
+function clockTime(value){const m=String(value).trim().match(/^([01]?[0-9]|2[0-3]):([0-5][0-9])$/);return m?m[1].padStart(2,'0')+':'+m[2]:null;}
+function offsetTime(time,offset){const t=clockTime(time);if(!t)return {time:'--:--',day:0,valid:false};const [h,m]=t.split(':').map(Number);const total=h*60+m+Math.round(offset*60);const day=Math.floor(total/1440);const n=((total%1440)+1440)%1440;return {time:String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),day,valid:true};}
+function updateClockData(data){for(const [key,field] of [['gst_date','gstDate'],['gst_time','gstTime']]){const v=readVariable(data,key);if(v!=null&&String(v).trim())clockState[field]=String(v).trim();}const loc=readVariable(data,'location');if(loc!=null){const parsed=locationParts(loc);locationInvalid=!parsed;if(parsed){lastValidLocation=parsed;clockState.location=parsed.join('|');}}const raw=readVariable(data,'custom_timezones');if(raw!=null){try{const parsed=typeof raw==='string'?JSON.parse(raw):raw;if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('invalid zones');const clean=Object.create(null);Object.entries(parsed).forEach(([k,v])=>{const z=clockZoneName(k);if(z&&typeof v==='number'&&Number.isFinite(v)&&v>=-12&&v<=14&&!Object.prototype.hasOwnProperty.call(fixedClockZones,z))clean[z]=v;});clockState.custom=clean;}catch(e){/* retain last valid registry */}}renderLocation();}
+function renderWorldClock(){const zone=currentClockZone();const zones=Object.entries(fixedClockZones);if(zone&&Object.prototype.hasOwnProperty.call(clockState.custom,zone))zones.push([zone,clockState.custom[zone]]);const localTime=document.getElementById('time').textContent.trim();const localDate=document.getElementById('date').textContent.trim();document.getElementById('statusGst').textContent='GST '+(clockTime(clockState.gstTime)||'--:--')+' / '+clockState.gstDate;document.getElementById('worldLocalZone').textContent=zone?zone+'宙域 / 現地時間':'現在地不明';document.getElementById('worldLocalTime').textContent=localTime;document.getElementById('worldLocalDate').textContent=localDate;const root=document.getElementById('worldClockList');root.replaceChildren();zones.forEach(([name,offset])=>{const result=offsetTime(clockState.gstTime,offset);const row=document.createElement('div');row.className='world-clock-row';row.dataset.current=String(name===zone);const left=document.createElement('div');const right=document.createElement('div');function add(parent,cls,text){const el=document.createElement('div');el.className=cls;el.textContent=text;parent.appendChild(el);}add(left,'world-clock-name',name+'宙域'+(name===zone?' / 現在地':''));const mins=Math.round(Math.abs(offset)*60);add(left,'world-clock-note','GST'+(offset<0?'−':'+')+String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0'));add(right,'world-clock-time',result.time);add(right,'world-clock-day',!result.valid?'':result.day<0?'GST前日':result.day>0?'GST翌日':'GST同日');row.append(left,right);root.appendChild(row);});}
+function shiftGalacticDate(value, days) {
+  const m=String(value).trim().match(/^銀河歴(\d+)年(\d+)月(\d+)日\s*(?:[（(]([日月火水木金土])[）)])?$/);
+  if(!m) return days===0?value:'不明';
+  const d=new Date(0); d.setUTCFullYear(Number(m[1]),Number(m[2])-1,Number(m[3])); d.setUTCHours(0,0,0,0);
+  if(d.getUTCMonth()!==Number(m[2])-1||d.getUTCDate()!==Number(m[3])) return '不明';
+  d.setUTCDate(d.getUTCDate()+days);
+  const week='日月火水木金土';
+  const w=m[4]?week[((week.indexOf(m[4])+days)%7+7)%7]:week[d.getUTCDay()];
+  return `銀河歴${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日（${w}）`;
+}
+function synchronizeLocalClock(){
+  const zone=currentClockZone();
+  const offset=Object.prototype.hasOwnProperty.call(fixedClockZones,zone)?fixedClockZones[zone]:clockState.custom[zone];
+  if(!Number.isFinite(offset)) return;
+  const result=offsetTime(clockState.gstTime,offset);
+  if(!result.valid) return;
+  document.getElementById('time').textContent=result.time;
+  document.getElementById('date').textContent=shiftGalacticDate(clockState.gstDate,result.day);
+}
 function synchronizePhoneClock() {
+  synchronizeLocalClock();
   const time = document.getElementById('time').textContent.trim();
   document.getElementById('phoneClock').textContent = time;
   document.getElementById('phoneSmallClock').textContent = time;
   document.getElementById('phoneDate').textContent = document.getElementById('date').textContent.trim();
+  renderWorldClock();
 }
 
 function switchPanel(name) {
+  closeTaskDialog();
 
   document.querySelectorAll(".panel").forEach(panel => {
     panel.classList.toggle(
@@ -1071,45 +1167,51 @@ function readVariable(data, key) {
     return undefined;
   }
 
-  return data.getValue(key)
-    ?? data.getValue("var_" + key);
+  const value = data.getValue(key);
+  return value == null || (typeof value === "string" && !value.trim())
+    ? data.getValue("var_" + key) : value;
 
 }
 
 
 function bankInteger(value){
-  if(typeof value==='string' && /^\d+$/.test(value.trim())) value=Number(value);
-  return typeof value==='number' && Number.isSafeInteger(value) && value>=0 ? value : null;
+  if(typeof value==='bigint') return value>=0n?value:null;
+  if(typeof value==='string' && /^\d+$/.test(value.trim())) return BigInt(value.trim());
+  return typeof value==='number' && Number.isInteger(value) && value>=0 ? BigInt(value) : null;
 }
 function updateBank(data){
   const owner=document.getElementById('player_name').textContent.trim();
   document.getElementById('bankOwner').textContent=(!owner||owner==='UNKNOWN'||owner==='不明'||owner.includes('{{'))?'不明':owner;
-  const raw=readVariable(data,'bank_balance');
+  updateBankAccount(data,'bank');
+  updateBankAccount(data,'treasury');
+}
+function updateBankAccount(data,prefix){
+  const raw=readVariable(data,prefix+'_balance');
   const balance=bankInteger(raw);
-  const balanceNote=document.getElementById('bankBalanceNote');
-  if(balance!==null){document.getElementById('bankBalance').textContent=balance.toLocaleString('en-US');balanceNote.textContent='口座データ取得済み';}
+  const balanceNote=document.getElementById(prefix+'BalanceNote');
+  if(balance!==null){document.getElementById(prefix+'Balance').textContent=balance.toLocaleString('en-US');balanceNote.textContent=typeof raw==='number'&&!Number.isSafeInteger(raw)?'口座データ取得済み（巨大整数の精度損失の可能性あり）':'口座データ取得済み';}
   else balanceNote.textContent=raw==null?'残高データ未取得（最終表示を維持）':'残高データ形式エラー（最終表示を維持）';
-  const history=readVariable(data,'bank_history');
-  const note=document.getElementById('bankHistoryNote');
+  const history=readVariable(data,prefix+'_history');
+  const note=document.getElementById(prefix+'HistoryNote');
   if(history==null){note.textContent='履歴データ未取得（最終表示を維持）';return;}
   try{
-    const records=typeof history==='string'?JSON.parse(history):history;
-    if(!Array.isArray(records)||!records.every(r=>r&&typeof r.date==='string'&&typeof r.time==='string'&&typeof r.description==='string'&&['deposit','withdrawal'].includes(r.type)&&bankInteger(r.amount)>0))throw Error('invalid history');
-    const root=document.getElementById('bankHistory');
+    const records=typeof history==='string'?JSON.parse(history.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, token => /^\d+$/.test(token) ? JSON.stringify(token) : token)):history;
+    if(!Array.isArray(records)||!records.every(r=>r&&typeof r.date==='string'&&typeof r.time==='string'&&typeof r.description==='string'&&['deposit','withdrawal'].includes(r.type)&&bankInteger(r.amount)!==null&&bankInteger(r.amount)>0n))throw Error('invalid history');
+    const root=document.getElementById(prefix+'History');
     const fragment=document.createDocumentFragment();
     function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
     if(!records.length)add(fragment,'bank-empty','取引記録はありません');
     records.slice(0,10).forEach(r=>{const row=add(fragment,'bank-record','');add(row,'bank-record-date',r.date+' '+r.time);add(row,'bank-record-desc',r.description);add(row,'bank-amount bank-'+r.type,(r.type==='deposit'?'+':'−')+bankInteger(r.amount).toLocaleString('en-US')+' C');});
-    root.replaceChildren(fragment);note.textContent='';
+    root.replaceChildren(fragment);note.textContent=records.some(r=>typeof r.amount==='number'&&!Number.isSafeInteger(r.amount))?'巨大な取引金額の精度損失の可能性あり':'';
   }catch(e){note.textContent='履歴データ形式エラー（最終表示を維持）';}
 }
 
 function updateSchedule(data){
-  const date=document.getElementById('date').textContent.trim();
+  const date=clockState.gstDate;
   const managed=readVariable(data,'schedule_date');
   const raw=readVariable(data,'daily_schedule');
   const root=document.getElementById('scheduleList');
-  document.getElementById('scheduleDate').textContent=date;
+  document.getElementById('scheduleDate').textContent=date+' / GST';
   let records=[],message='本日の予定はありません';
   if(!date||date==='不明'||managed==null||raw==null){message='データ取得待ち';}
   else if(date===String(managed).trim()){
@@ -1125,10 +1227,59 @@ function updateSchedule(data){
   const fragment=document.createDocumentFragment();
   function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
   if(!records.length)add(fragment,'schedule-empty',message);
-  records.forEach(r=>{const row=add(fragment,'schedule-row','');row.dataset.done=String(r.done);add(row,'schedule-time',r.time);add(row,'schedule-title',r.title);const mark=add(row,'schedule-mark',r.done?'✓':'○');mark.setAttribute('aria-label',r.done?'完了':'未完了');});
+  records.forEach(r=>{const row=add(fragment,'schedule-row','');row.dataset.done=String(r.done);add(row,'schedule-time',r.time);add(row,'schedule-title',r.title+(typeof r.zone==='string'&&r.zone.trim()?' / '+r.zone:''));const mark=add(row,'schedule-mark',r.done?'✓':'○');mark.setAttribute('aria-label',r.done?'完了':'未完了');});
   root.replaceChildren(fragment);
 }
 
+let taskRecords=[];
+let taskPending=null;
+let taskSending=false;
+function taskElement(parent,tag,cls,value){
+  const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.appendChild(el);return el;
+}
+function taskButton(parent,label,fn,secondary=false){
+  const button=taskElement(parent,'button','task-action'+(secondary?' secondary':''),label);
+  button.type='button';button.addEventListener('click',fn);return button;
+}
+function closeTaskDialog(){
+  taskPending=null;
+  const dialog=document.getElementById('taskDialog');
+  if(dialog){dialog.hidden=true;dialog.replaceChildren();}
+}
+function taskPeople(r){
+  const people=[...r.assignees,...r.executors].filter(p=>p.type==='person').map(p=>p.name);
+  return [...new Set(people)];
+}
+function taskContacts(r){
+  closeTaskDialog();
+  const dialog=document.getElementById('taskDialog');dialog.hidden=false;
+  taskElement(dialog,'h3','','通信相手を選択');
+  taskElement(dialog,'div','task-field',r.title);
+  const people=taskPeople(r);
+  if(!people.length)taskElement(dialog,'div','task-note','通信可能な人物が登録されていません。AIチャットで担当者または実行者を指定してください。');
+  people.forEach(name=>taskButton(dialog,name,()=>taskConfirm(r,name)));
+  taskButton(dialog,'キャンセル',closeTaskDialog,true);
+  dialog.scrollIntoView({block:'nearest'});
+}
+function taskConfirm(r,name){
+  const dialog=document.getElementById('taskDialog');dialog.replaceChildren();dialog.hidden=false;
+  taskPending={record:r,name};
+  taskElement(dialog,'h3','','通信開始の確認');
+  taskElement(dialog,'div','task-field','通信相手：'+name+'\n案件：'+r.title);
+  taskElement(dialog,'div','task-warning','この操作を実行すると、AIチャットにメッセージが送信され、クレジットを消費します。');
+  const actions=taskElement(dialog,'div','task-dialog-actions','');
+  taskButton(actions,'戻る',()=>taskContacts(r),true);
+  const send=taskButton(actions,'通信開始',()=>{
+    if(taskSending||!taskPending||taskPending.record!==r||taskPending.name!==name)return;
+    if(!taskRecords.includes(r)){closeTaskDialog();return;}
+    if(typeof sendMessage!=='function'){taskElement(dialog,'div','task-warning','チャット送信機能を利用できません。');send.disabled=true;return;}
+    taskSending=true;send.disabled=true;taskPending=null;
+    const message='タブレットから'+name+'に通信をかけ、「'+r.title+'」について進捗報告を求める。\n保存済みタスク情報（同一案件の参照用）：\n'+JSON.stringify(r);
+    try{sendMessage(message);closeTaskDialog();document.getElementById('taskNote').textContent='通信リクエストを送信しました。';}
+    catch(e){taskElement(dialog,'div','task-warning','通信リクエストの送信に失敗しました。戻って再試行してください。');}
+    finally{taskSending=false;}
+  });
+}
 function updateTasks(data){
   const raw=readVariable(data,'active_tasks');
   const note=document.getElementById('taskNote');
@@ -1136,13 +1287,29 @@ function updateTasks(data){
   try{
     const records=typeof raw==='string'?JSON.parse(raw):raw;
     if(!Array.isArray(records)||!records.every(r=>r&&typeof r.title==='string'&&r.title.trim()&&typeof r.description==='string'&&typeof r.date==='string'&&r.date.trim()))throw Error('invalid tasks');
+    const types=['person','unit','organization','company','other'];
+    function participants(value){
+      if(value==null)return [];
+      if(!Array.isArray(value)||!value.every(p=>p&&typeof p.name==='string'&&p.name.trim()&&types.includes(p.type)))throw Error('invalid participants');
+      return value.map(p=>({name:p.name.trim(),type:p.type}));
+    }
+    const normalized=records.map(r=>({id:typeof r.id==='string'?r.id.trim():'',title:r.title,assignees:participants(r.assignees),executors:participants(r.executors),description:r.description,progress:typeof r.progress==='string'?r.progress:'',priority:['低','中','高','最優先'].includes(r.priority)?r.priority:'中',date:r.date,deadline:typeof r.deadline==='string'?r.deadline:'',updated:typeof r.updated==='string'?r.updated:r.date,status:['未着手','進行中','報告待ち','保留'].includes(r.status)?r.status:'進行中'}));
+    const ids=normalized.map(r=>r.id).filter(Boolean);if(new Set(ids).size!==ids.length)throw Error('duplicate task id');
+    if(JSON.stringify(normalized)===JSON.stringify(taskRecords)&&document.getElementById('taskCount').textContent!=='—'){note.textContent='';return;}
     const fragment=document.createDocumentFragment();
-    function add(parent,cls,value){const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;}
-    if(!records.length)add(fragment,'task-empty','進行中のタスクはありません');
-    records.forEach(r=>{const card=add(fragment,'task-card','');add(card,'task-title',r.title);add(card,'task-description',r.description);add(card,'task-date','開始日：'+r.date);add(card,'task-state','● 進行中');});
+    const add=(parent,cls,value)=>taskElement(parent,'div',cls,value);
+    function field(parent,label,value){const el=add(parent,'task-field','');add(el,'task-field-label',label);add(el,'',value||'未設定');}
+    if(!normalized.length)add(fragment,'task-empty','進行中のタスクはありません');
+    normalized.forEach(r=>{
+      const card=add(fragment,'task-card','');add(card,'task-title',r.title);add(card,'task-priority','優先度：'+r.priority);
+      field(card,'担当者',r.assignees.map(p=>p.name).join('、'));field(card,'実行者',r.executors.map(p=>p.name).join('、'));
+      field(card,'任務内容',r.description);field(card,'最新進捗',r.progress||'報告なし');
+      const meta=add(card,'task-meta','');field(meta,'開始日',r.date);field(meta,'期限',r.deadline);field(meta,'最終更新日',r.updated);field(meta,'状態',r.status);
+      taskButton(card,'進捗確認',()=>taskContacts(r));
+    });
+    closeTaskDialog();taskRecords=normalized;
     document.getElementById('taskList').replaceChildren(fragment);
-    document.getElementById('taskCount').textContent=String(records.length);
-    note.textContent='';
+    document.getElementById('taskCount').textContent=String(normalized.length);note.textContent='';
   }catch(e){note.textContent='タスクデータ形式エラー（最終表示を維持）';}
 }
 
@@ -1155,13 +1322,44 @@ function updateIdentity(){
   note.textContent=ready?'認証済み / VERIFIED':'氏名データ取得待ち';
 }
 
+let snsFeed=[],snsThreads=Object.create(null),snsSelected=null,snsPending=null,snsConfirmAction=null,snsError='';
+function snsEl(parent,tag,cls,text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.appendChild(e);return e;}
+function snsButton(parent,text,fn){const b=snsEl(parent,'button','sns-button',text);b.type='button';b.onclick=fn;return b;}
+function snsCloseConfirm(){snsConfirmAction=null;const d=document.getElementById('snsDialog');d.hidden=true;document.getElementById('snsOverlay').hidden=true;d.replaceChildren();}
+function snsOpen(){openPhoneApp('sns');snsSelected=null;renderSNS();if(!snsFeed.length&&!snsPending)snsConfirm('feed');}
+function snsBack(){snsCloseConfirm();if(snsSelected!==null){snsSelected=null;renderSNS();}else openPhoneApp('home');}
+function snsConfirm(kind,id){if(snsPending)return;const p=snsFeed.find(x=>x.id===id);if(kind==='thread'&&!p)return;snsCloseConfirm();const d=document.getElementById('snsDialog');d.hidden=false;document.getElementById('snsOverlay').hidden=false;snsConfirmAction={kind,id};snsEl(d,'h3','','クレジット消費の確認');snsEl(d,'div','sns-body',kind==='feed'?'最新の投稿一覧を生成します。更新すると以前の投稿・返信は置き換わります。':p.type==='news'?'ニュースの詳細記事と返信を生成します。':'投稿への返信を生成します。');snsEl(d,'div','task-warning','AIチャットへメッセージが送信され、クレジットが消費されます。本当に実行しますか？');const a=snsEl(d,'div','task-dialog-actions');snsButton(a,'キャンセル',snsCloseConfirm);snsButton(a,'実行する',()=>{if(!snsConfirmAction||snsPending)return;if(typeof sendMessage!=='function'){snsEl(d,'div','task-warning','チャット送信機能を利用できません。');return;}if(kind==='thread'&&!snsFeed.some(x=>x.id===id)){snsCloseConfirm();return;}snsPending={kind,id,before:JSON.stringify(snsFeed)};snsError='';snsCloseConfirm();if(kind==='thread')snsSelected=id;renderSNS();try{sendMessage(kind==='feed'?'【銀河SNS：一覧生成要求】銀河SNSの投稿一覧を生成・更新してください。ニュース2件と通常投稿8件を生成し、速報性はAIが判断してbreakingに反映し、SNSアップデートルールに従って変数を更新してください。JSONをチャット本文に出力せず、指定変数に保存してください。':'【銀河SNS：詳細要求】投稿ID '+JSON.stringify(id)+' の'+(p.type==='news'?'見出し・記者氏名・所属支局・報道分野・詳細記事と返信':'返信')+'を生成してください。元投稿を維持し、SNSアップデートルールに従って変数を更新してください。JSONをチャット本文に出力せず、指定変数に保存してください。');}catch(e){snsPending=null;snsError='送信に失敗しました。再試行してください。';renderSNS();}});}
+function snsPost(root,p,clickable){const card=snsEl(root,clickable?'button':'div','sns-post');if(clickable){card.type='button';card.onclick=()=>{if(Object.prototype.hasOwnProperty.call(snsThreads,p.id)){snsSelected=p.id;renderSNS();}else snsConfirm('thread',p.id);};}const head=snsEl(card,'div','sns-head');snsEl(head,'span','sns-avatar',p.type==='news'?'▤':'●');const who=snsEl(head,'div','sns-who');snsEl(who,'div','sns-author',String(p.author||'匿名')+(p.verified===true?' ✓':''));snsEl(who,'div','sns-meta',String(p.handle||'')+' · '+String(p.datetime||''));if(p.type==='news'&&p.breaking===true)snsEl(card,'div','sns-breaking','速報 / BREAKING NEWS');snsEl(card,'div','sns-body',String(p.content||''));const stats=snsEl(card,'div','sns-meta sns-stats');stats.textContent='♡ '+snsCount(p.likes)+(p.id!==undefined?'　↻ '+snsCount(p.reposts)+'　返信 '+snsCount(p.replyCount):'');return card;}
+function snsCount(v){const n=Number(v);return Number.isFinite(n)&&n>=0?Math.floor(n).toLocaleString('ja-JP'):'—';}
+function snsNewsPage(root,p,t){
+ const identity=String(p.author||'')+' '+String(p.handle||'');
+ const gt=/銀河タイムズ|galactic[ _-]*times|(?:^|[^a-z])gt(?:[^a-z]|$)/i.test(identity);
+ const gp=/銀河通信|galactic[ _-]*press|(?:^|[^a-z])gp(?:[^a-z]|$)/i.test(identity);
+ const page=snsEl(root,'article','sns-news-page'+(gt?' gt':''));
+ const mast=snsEl(page,'header','sns-news-masthead');
+ snsEl(mast,'div','sns-news-brand',gt?'銀河タイムズ':gp?'銀河通信':String(p.author||'銀河ニュース'));
+ snsEl(mast,'div','sns-news-brand-en',gt?'GALACTIC TIMES — GT':gp?'GALACTIC PRESS — GP':'GALACTIC NEWS');
+ const inner=snsEl(page,'div','sns-news-inner');
+ const category=[p.breaking===true?'速報':'',t&&t.category?String(t.category):''].filter(Boolean).join(' ／ ');if(category)snsEl(inner,'div','sns-news-category',category);
+ snsEl(inner,'h2','sns-news-headline',String(t&&t.headline||p.content||'ニュース'));
+ snsEl(inner,'div','sns-news-date',String(p.datetime||'')+' 配信');
+ if(t){const by=snsEl(inner,'div','sns-news-byline');snsEl(by,'div','sns-news-reporter','執筆：'+String(t.reporter||'記者名未取得'));if(t.bureau)snsEl(by,'div','sns-news-bureau',String(t.bureau));snsEl(inner,'div','sns-news-text',t.article||'記事未取得');const reactions=snsEl(page,'section','sns-news-reactions');snsEl(reactions,'h3','sns-section','銀河各地の反応');t.replies.forEach(r=>snsPost(reactions,r,false));}
+ else snsEl(inner,'div','sns-news-text',snsPending?'記事を生成しています…':'詳細記事は未取得です。');
+}
+function renderSNS(){const root=document.getElementById('snsContent');if(!root)return;root.replaceChildren();const note=document.getElementById('snsNote');note.textContent=snsPending?'生成要求を送信しました。AIの応答・変数更新をお待ちください。':snsError;document.getElementById('snsRefresh').disabled=!!snsPending;document.getElementById('snsRefresh').hidden=snsSelected!==null;if(snsPending){const b=snsButton(root,'待機表示を解除',()=>{snsPending=null;snsError='待機表示を解除しました。送信済みの生成は取り消されません。';renderSNS();});b.classList.add('sns-secondary');}const p=snsFeed.find(x=>x.id===snsSelected);if(p){const t=snsThreads[p.id];if(p.type==='news'){snsNewsPage(root,p,t);}else{const thread=snsEl(root,'div','sns-thread-post');snsPost(thread,p,false);if(t){snsEl(thread,'h3','sns-section','返信欄');t.replies.forEach(r=>snsPost(thread,r,false));}}if(!t&&!snsPending){snsEl(root,'div','sns-meta','詳細は未取得です。');snsButton(root,'詳細を取得',()=>snsConfirm('thread',p.id));}return;}snsSelected=null;if(!snsFeed.length){snsEl(root,'div','sns-empty','投稿がありません。最新の投稿を取得してください。');return;}snsFeed.forEach(p=>snsPost(root,p,true));}
+function snsDecode(raw,key){let v=raw;for(let i=0;i<4;i++){if(typeof v==='string'){v=JSON.parse(v.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));continue;}if(v&&typeof v==='object'&&!Array.isArray(v)){if(Object.prototype.hasOwnProperty.call(v,'var_sns_'+key)){v=v['var_sns_'+key];continue;}if(Object.prototype.hasOwnProperty.call(v,key)){v=v[key];continue;}}break;}return v;}
+function snsText(...values){return values.find(v=>typeof v==='string'&&v.trim())||'';}
+function snsNormalizePost(p,reply=false){if(!p||typeof p!=='object')throw Error();const content=snsText(p.content,p.text,p.summary,p.headline,p.body);if(!content)throw Error();const author=snsText(p.author,p.source,p.user,p.username,p.name);const r={author,handle:snsText(p.handle),verified:p.verified===true||p.verified==='true',datetime:snsText(p.datetime,p.time,p.date),content,likes:p.likes??undefined};if(reply)return r;const id=typeof p.id==='string'||typeof p.id==='number'?String(p.id).trim():'';if(!id||!['news','post'].includes(p.type))throw Error();return {...r,id,type:p.type,breaking:p.type==='news'&&(p.breaking===true||p.breaking==='true'),verified:r.verified||(p.type==='news'&&/銀河通信|銀河タイムズ|^(GP|GT)$/i.test(author)),reposts:p.reposts??undefined,replyCount:p.replyCount??undefined};}
+let snsLastThreadSnapshot=null,snsBlockedThreadSnapshot=null;
+function updateSNS(data){let changed=false,feedFailed=false,threadFailed=false,feedChanged=false;const errors=[];const rawFeed=readVariable(data,'sns_feed'),rawThreads=readVariable(data,'sns_threads');if(rawFeed!=null){try{const v=snsDecode(rawFeed,'feed');if(!Array.isArray(v))throw Error();const f=v.map(p=>snsNormalizePost(p));if(new Set(f.map(p=>p.id)).size!==f.length)throw Error();if(JSON.stringify(f)!==JSON.stringify(snsFeed)){const old=snsFeed;snsFeed=f;changed=true;feedChanged=true;for(const id of Object.keys(snsThreads)){if(!f.some(p=>p.id===id&&JSON.stringify(p)===JSON.stringify(old.find(q=>q.id===id))))delete snsThreads[id];}if(snsSelected!==null&&!f.some(p=>p.id===snsSelected))snsSelected=null;}}catch(e){feedFailed=true;errors.push('投稿データ形式エラー');}}if(rawThreads!=null){try{const t=snsDecode(rawThreads,'threads');if(!t||typeof t!=='object'||Array.isArray(t))throw Error();const snapshot=JSON.stringify(t);if(feedChanged&&snsLastThreadSnapshot===snapshot)snsBlockedThreadSnapshot=snapshot;const stale=snsBlockedThreadSnapshot===snapshot;if(!stale)snsBlockedThreadSnapshot=null;if(stale){snsThreads=Object.create(null);changed=true;}if(!stale){const clean=Object.create(null);for(const p of snsFeed){if(!Object.prototype.hasOwnProperty.call(t,p.id))continue;const v=t[p.id];if(!v||typeof v!=='object')throw Error();const article=snsText(v.article,v.body,v.fullArticle);const replies=Array.isArray(v)?v:v.replies??v.comments;if(!Array.isArray(replies)||(p.type==='news'&&!article))throw Error();clean[p.id]={headline:snsText(v.headline,v.title),reporter:snsText(v.reporter,v.journalist),bureau:snsText(v.bureau,v.branch),category:snsText(v.category),article,replies:replies.map(r=>snsNormalizePost(r,true))};}if(JSON.stringify(clean)!==JSON.stringify(snsThreads)){snsThreads=clean;changed=true;}snsLastThreadSnapshot=snapshot;}}catch(e){threadFailed=true;errors.push('詳細データ形式エラー');}}if(snsPending&&((snsPending.kind==='feed'&&(feedFailed||(snsFeed.length&&JSON.stringify(snsFeed)!==snsPending.before)))||(snsPending.kind==='thread'&&(threadFailed||Object.prototype.hasOwnProperty.call(snsThreads,snsPending.id))))){snsPending=null;snsError='';changed=true;}if(errors.length){snsError=errors.join(' / ')+'（最終正常データを維持）';changed=true;}if(changed)renderSNS();}
+
 function onUpdateData(data) {
 
   Object.keys(statusDefaults).forEach(key => {
 
     const element = document.getElementById(key);
 
-    if (!element) return;
+    if (!element || key === "location") return;
 
     const value = readVariable(data, key);
 
@@ -1172,6 +1370,8 @@ function onUpdateData(data) {
     ) {
       return;
     }
+
+    if (key === "player_name" && /\{\{[^}]*\}\}/.test(String(value))) return;
 
     if (key === "time") {
       // Extract a valid 24-hour time; retain the last valid display otherwise.
@@ -1184,10 +1384,12 @@ function onUpdateData(data) {
 
   });
 
+  updateClockData(data);
   synchronizePhoneClock();
   updateBank(data);
   updateSchedule(data);
   updateTasks(data);
+  updateSNS(data);
   updateIdentity();
   if(document.querySelector('[data-phone-view="people"].active')) renderPeople(false);
 
@@ -1831,7 +2033,7 @@ const galacticAtlas = [
 
   atlas(
     "イングリア宙域",
-    "レガリア連合王国（UKR）の領宙域。領有惑星20、総人口約650億人。",
+    "レガリア連合王国（UKR）の領宙域。領有惑星20、総人口約550億人。",
     [
 
       atlas(
